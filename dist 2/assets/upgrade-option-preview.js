@@ -342,7 +342,9 @@
       );
       migrationSummary.append(summaryHeading, summaryIntro, summaryCards);
     }
-    copyButton.before(migrationSummary);
+    if (migrationButton.nextElementSibling !== migrationSummary) {
+      migrationButton.after(migrationSummary);
+    }
     migrationSummary.style.display = migrationMode ? "flex" : "none";
     migrationSummary.hidden = !migrationMode;
     if (!document.querySelector("[data-l2m-summary-responsive]")) {

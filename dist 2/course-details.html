@@ -91,7 +91,8 @@
         params.set("timeZone", form.get("timeZone"));
         params.set("startDate", form.get("startDate"));
         params.set("endDate", form.get("endDate"));
-        location.href = `/migration-review.html?${params.toString()}`;
+        params.set("titleStepComplete", "true");
+        location.href = `/learning-path/?${params.toString()}`;
       });
     </script>
   </body>
