@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Review activity · MindTap</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root { font-family: Arial, Helvetica, sans-serif; color: #0b1f3a; background: #f4f7fa; }
+      body { margin: 0; min-height: 100vh; }
+      button, a { font: inherit; }
+      .app { min-height: 100vh; display: grid; grid-template-columns: 234px minmax(0, 1fr); }
+      .app > aside { background: #ffffff; border-right: 1px solid #d7e0e8; padding: 16px 12px; }
+      .logo-link { display: block; width: 150px; height: 40px; margin: 0 8px 22px; }
+      .logo { display: block; width: 150px; height: 40px; object-fit: contain; object-position: left center; }
+      .nav { display: grid; gap: 4px; }
+      .nav a { display: flex; align-items: center; gap: 12px; min-height: 40px; color: #0b1f3a; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+      .nav-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .nav a.active { background: #dce7f2; }
+      .nav a:hover { background: #eef3f7; }
+      .nav hr { width: calc(100% - 8px); margin: 12px 4px; border: 0; border-top: 1px solid #aeb8c2; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #216bff; outline-offset: 2px; }
+      .main { min-width: 0; }
+      header { position:sticky; top:0; z-index:10; height:64px; background:#fff; border-bottom:1px solid #dee5ee; display:flex; align-items:center; gap:24px; padding:0 20px; }
+      .course-select { display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(561px,65%); min-width:0; height:40px; padding:0 12px; border:1px solid #8b99aa; border-radius:8px; background:#fff; color:#0b1f3a; font-size:14px; font-weight:400; text-align:left; cursor:pointer; }
+      .course-select span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .course-chevron { flex:none; font-size:14px; }
+      .head-spacer { flex:1; }
+      .header-icon { position:relative; display:grid; place-items:center; width:32px; height:36px; padding:0; border:0; background:transparent; color:#007d95; cursor:pointer; }
+      .header-icon svg { width:20px; height:20px; }
+      .count { position:absolute; top:-1px; right:-3px; min-width:16px; height:16px; display:grid; place-items:center; padding:0 4px; border-radius:10px; background:#2551c9; color:#fff; font-size:10px; font-weight:700; }
+      .profile { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #e9eef4; display: grid; place-items: center; font-weight: 700; }
+      .notifications { position:absolute; top:55px; right:72px; width:310px; padding:14px; background:#fff; border:1px solid #c9d4df; border-radius:9px; box-shadow:0 8px 24px #0b1f3a24; }
+      .notifications[hidden] { display:none; }
+      .notification-title { display:flex; justify-content:space-between; align-items:center; margin:0 0 10px; font-size:13px; }
+      .notification-title button { border:0; background:none; color:#53677d; cursor:pointer; }
+      .notification-card { display:block; width:100%; padding:10px 0; border:0; border-top:1px solid #e1e7ed; background:#fff; text-align:left; color:#243b53; cursor:pointer; }
+      .notification-card strong { display:block; margin-bottom:5px; color:#0b1f3a; font-size:12px; }
+      .notification-card span { font-size:11px; line-height:1.45; }
+      main { padding: 28px 32px 44px; max-width: 1120px; margin: 0 auto; }
+      .back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; color: #075d7c; font-size: 13px; font-weight: 700; text-decoration: none; }
+      h1 { margin: 0 0 18px; font-size: 25px; }
+      .legacy-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px 22px; padding: 20px 22px; background: #fffaf1; border: 1px solid #edbd61; border-radius: 9px; }
+      .eyebrow { margin: 0 0 7px; color: #8b5b00; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      h2 { margin: 0 0 8px; font-size: 19px; }
+      .badge { align-self: start; padding: 6px 11px; border-radius: 18px; background: #fff1d7; color: #956000; font-size: 11px; font-weight: 700; }
+      .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 14px 0 0; color: #415b75; font-size: 12px; }
+      .meta b { color: #173657; }
+      .explanation { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px solid #efd59f; color: #344b62; font-size: 13px; line-height: 1.55; }
+      .section-head { margin: 26px 0 12px; }
+      .section-head h2 { margin: 0 0 5px; font-size: 18px; }
+      .section-head p { margin: 0; color: #53677d; font-size: 12px; }
+      .suggestions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+      .suggestion { display: flex; flex-direction: column; min-height: 184px; padding: 17px; background: #fff; border: 1px solid #d5e0e9; border-radius: 8px; box-shadow: 0 2px 5px #0b1f3a0d; }
+      .suggestion .eyebrow { color: #61778d; }
+      .suggestion h3 { margin: 0 0 8px; font-size: 15px; }
+      .suggestion p { margin: 0 0 18px; color: #53677d; font-size: 12px; line-height: 1.45; }
+      .select { margin-top: auto; align-self: flex-start; padding: 9px 13px; border: 1px solid #97b7c5; border-radius: 5px; background: #fff; color: #075d7c; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .select[aria-pressed="true"] { border-color: #087f64; background: #e8f4ed; color: #176744; }
+      .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; padding: 15px 17px; border: 1px solid #d5e0e9; border-radius: 8px; background: #fff; }
+      .footer p { margin: 0; color: #53677d; font-size: 12px; }
+      .done { padding: 10px 15px; border: 0; border-radius: 5px; background: #1b285f; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .notice { margin: 12px 0 0; color: #176744; font-size: 12px; }
+      .notice:empty { display: none; }
+      .suggestion .suggestion-folder { margin: 0 0 8px; color: #61778d; font-size: 10px; }
+      .suggestion .select { transition: background .15s ease, border-color .15s ease; }
+      .preview-title { margin: 0 0 8px; padding: 0; border: 0; background: none; color: #0b1f3a; font: inherit; font-size: 15px; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; }
+      .preview-title:hover { color: #007085; text-decoration: underline; }
+      .preview-overlay[hidden] { display: none; }
+      .preview-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: #0b1f3a80; }
+      .preview-modal { display: flex; flex-direction: column; gap: 16px; width: min(968px, 100%); height: min(602px, 100%); padding: 24px; border: 1px solid #dee5ee; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px #0000002e; overflow: hidden; }
+      .preview-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex: none; }
+      .preview-heading h2 { margin: 0; color: #0b1f3a; font-size: 20px; line-height: 1.5; }
+      .preview-close { flex: none; width: 28px; height: 28px; margin: -4px -4px 0 0; border: 0; background: transparent; color: #0b1f3a; font-size: 24px; line-height: 1; cursor: pointer; }
+      .preview-frame { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 12px 24px 16px; border: 1px solid #dee5ee; border-radius: 8px; background: #fff; }
+      .preview-toolbar { display: flex; align-items: center; gap: 12px; flex: none; min-height: 32px; }
+      .preview-toggle { display: inline-flex; overflow: hidden; border: 1px solid #c5cedb; border-radius: 8px; }
+      .preview-toggle button { min-height: 28px; padding: 5px 8px; border: 0; background: #fff; color: #0b1f3a; font-size: 12px; cursor: pointer; }
+      .preview-toggle button[aria-pressed="true"] { background: #56667a; color: #fff; }
+      .preview-tool-icons { display: flex; gap: 8px; }
+      .preview-tool-icons span { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #c5cedb; border-radius: 8px; color: #0b1f3a; font-size: 16px; }
+      .preview-details { margin-left: auto; color: #007085; font-size: 12px; font-weight: 500; }
+      .preview-progress { display: grid; gap: 8px; margin-top: 14px; }
+      .preview-progress-meta { display: flex; align-items: center; gap: 12px; color: #0b1f3a; font-size: 16px; }
+      .preview-progress-meta span + span { padding-left: 12px; border-left: 1px solid #dee5ee; }
+      .preview-progress-track { height: 8px; overflow: hidden; border: 1px solid #8b99aa; border-radius: 100px; }
+      .preview-progress-fill { width: 33.33%; height: 100%; border-radius: inherit; background: #008eba; transition: width .15s ease; }
+      .preview-question-layout { display: grid; grid-template-columns: minmax(0,1fr) 56px; flex: 1; min-height: 0; margin-top: 24px; }
+      .preview-question { display: flex; flex-direction: column; min-width: 0; padding: 28px 16px 10px 0; }
+      .preview-prompt { max-width: 800px; margin: 0 0 20px; color: #111; font-size: 16px; line-height: 1.75; }
+      .preview-options { display: grid; gap: 8px; }
+      .preview-option { display: flex; align-items: center; gap: 10px; min-height: 34px; color: #0b1f3a; font-size: 16px; cursor: pointer; }
+      .preview-option input { width: 20px; height: 20px; accent-color: #008eba; }
+      .preview-side-tools { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 8px; background: #f7f9fc; color: #0b1f3a; font-size: 18px; }
+      .preview-pager { display: flex; align-items: center; justify-content: center; gap: 12px; flex: none; padding-top: 12px; }
+      .preview-pager button { min-width: 36px; height: 40px; border: 0; border-radius: 6px; background: #fff; color: #0b1f3a; font-size: 14px; cursor: pointer; }
+      .preview-pager .current { border-bottom: 2px solid #008eba; background: #e8fbfe; }
+      .preview-pager .next { min-width: 96px; margin-left: 8px; background: #0b1f3a; color: #fff; font-weight: 600; }
+      .preview-pager button:disabled { opacity: .45; cursor: default; }
+      .assignment-overlay[hidden] { display:none; }
+      .assignment-overlay { position:fixed; inset:0; z-index:1100; display:grid; place-items:center; padding:20px; background:#0b1f3a80; }
+      .assignment-modal { position:relative; display:flex; flex-direction:column; gap:16px; width:min(1016px,100%); max-height:min(760px,100%); padding:20px 18px 18px; overflow:auto; border:1px solid #dee5ee; border-radius:12px; background:#fff; box-shadow:0 2px 6px #0000001a; color:#0b1f3a; }
+      .assignment-heading { margin:0; padding-right:36px; font-size:16px; line-height:24px; }
+      .assignment-close { position:absolute; top:8px; right:8px; width:36px; height:36px; border:0; border-radius:50%; background:#fff; color:#0b1f3a; font-size:20px; cursor:pointer; }
+      .assignment-tabs { display:flex; gap:0; border-bottom:1px solid #dee5ee; }
+      .assignment-tabs button { display:flex; align-items:center; gap:8px; padding:10px 8px; border:0; border-bottom:3px solid transparent; background:#fff; color:#56667a; font-size:12px; cursor:pointer; }
+      .assignment-tabs button[aria-selected="true"] { border-bottom-color:#008eba; color:#0b1f3a; font-weight:700; }
+      .assignment-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; overflow:auto; }
+      .assignment-fields [hidden] { display:none !important; }
+      .assignment-field { display:grid; gap:6px; color:#0b1f3a; font-size:12px; }
+      .assignment-field.full { grid-column:1/-1; }
+      .assignment-field input,.assignment-field textarea,.assignment-field select { width:100%; min-height:36px; padding:8px; border:1px solid #8b99aa; border-radius:7px; background:white; color:#3d4a60; font:inherit; font-size:14px; }
+      .assignment-field textarea { min-height:78px; resize:vertical; }
+      .assignment-help { margin:0; color:#3d4a60; font-size:11px; line-height:1.45; }
+      .assignment-check { display:flex; align-items:center; justify-content:space-between; gap:16px; color:#0b1f3a; font-size:13px; }
+      .assignment-check input { width:18px; min-height:18px; margin:0; accent-color:#008eba; }
+      #settings-extra:not([hidden]) { display:flex; flex-direction:column; gap:14px; }
+      .assignment-date { display:flex; gap:8px; align-items:center; }
+      .assignment-date input { flex:1; }
+      .assignment-actions { display:flex; justify-content:flex-end; gap:8px; padding-top:4px; }
+      .assignment-actions button { min-height:38px; padding:8px 16px; border:1px solid #c5cedb; border-radius:7px; background:#fff; color:#0b1f3a; cursor:pointer; }
+      .assignment-actions .confirm { border-color:#0b1f3a; background:#0b1f3a; color:#fff; }
+      @media(max-width:650px) { .assignment-fields {grid-template-columns:1fr;} .assignment-field.full {grid-column:auto;} .assignment-tabs {overflow-x:auto;} }
+      @media(max-width:800px) { .app { grid-template-columns: 68px minmax(0,1fr); } .app > aside { padding: 12px 7px; }.logo-link { width:44px; height:40px; margin:4px 5px 20px; }.logo { width:44px; object-fit:cover; object-position:left; }.nav a { justify-content:center; gap:0; padding:11px 6px; }.nav a span { display:none; } main {padding:22px 18px 32px;} }
+      @media(max-width:600px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.suggestions {grid-template-columns:1fr;} .legacy-card {grid-template-columns:1fr auto;padding:16px;} .footer {align-items:flex-start;flex-direction:column;} .preview-overlay {padding:8px;}.preview-modal {height:min(720px,100%);padding:16px;gap:12px;}.preview-frame {padding:10px;}.preview-toolbar {flex-wrap:wrap;}.preview-question-layout {grid-template-columns:minmax(0,1fr) 34px;margin-top:12px;}.preview-question {padding-top:14px;}.preview-pager {gap:4px;}.preview-pager button {min-width:28px;}.preview-pager .next {min-width:70px;} }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside aria-label="MindTap navigation">
+        <a class="logo-link" href="/select-title.html" aria-label="Restart migration at Select Title"><img class="logo" src="/cengage-mindtap-logo-2026.svg" alt="Cengage MindTap" /></a>
+        <nav class="nav">
+          <a href="/dashboard" aria-label="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Dashboard</span></a>
+          <a href="/learning-path/" class="active" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M9 4.5v15M12 8h4M12 12h4"/></svg><span>Learning Path</span></a>
+          <a href="/course-settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.7 2.9-2.2-.6-.2.1-1.2.7-.4 2.1h-3.4l-.4-2.1-1.2-.7-.2-.1-2.2.6-1.7-2.9 1.1-1.9.1-.1v-1.4l-.1-.1-1.1-1.9 1.7-2.9 2.2.6.2-.1 1.2-.7.4-2.1h3.4l.4 2.1 1.2.7.2.1 2.2-.6 1.7 2.9-1.1 1.9-.1.1z" transform="translate(0 -2) scale(1 .95)"/></svg><span>Course Settings</span></a>
+          <a href="/gradebook"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5h16v14z"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg><span>Gradebook</span></a>
+          <hr />
+          <a href="/more-tools"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="5" height="5"/><rect x="11" y="4" width="5" height="5"/><rect x="4" y="11" width="5" height="5"/><rect x="11" y="11" width="5" height="5"/><path d="M19 12v7m-3.5-3.5h7"/></svg><span>More Tools</span></a>
+          <a href="/support"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.9 1.7c-1.1 1-1.7 1.3-1.7 2.8M12 17h.01"/></svg><span>Support</span></a>
+        </nav>
+      </aside>
+      <div class="main">
+        <header>
+          <button class="course-select" type="button" aria-label="Current course: CompTIA Linux+ and LPIC-1 Guide to Linux Certification"><span>COMPTIA LINUX+ AND LPIC-1 GUIDE TO LINUX CERTIFICATION</span><span class="course-chevron" aria-hidden="true">⌄</span></button>
+          <div class="head-spacer"></div>
+          <button class="header-icon" type="button" aria-label="Open notifications" id="notifications-toggle" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count">2</span></button>
+          <button class="header-icon" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <div class="profile" aria-label="Kendall Heine">KH</div>
+          <section class="notifications" id="notifications" aria-label="Notifications" hidden><div class="notification-title"><strong>Notifications (2)</strong><button type="button" id="close-notifications" aria-label="Close notifications">×</button></div><button class="notification-card" type="button"><strong>New MAST edition available</strong><span>CompTIA Linux+ and LPIC-1 includes updated content and the MAST assignment delivery system.</span></button><button class="notification-card" type="button"><strong>Summer 2026 edition expires July 31</strong><span>The older edition will no longer be available after July 31, 2026. Move to the latest edition.</span></button></section>
+        </header>
+        <main>
+          <a class="back" id="back" href="/migration-overview.html">‹ &nbsp; Back to migration overview</a>
+          <h1>Review Activity</h1>
+          <section class="legacy-card" aria-labelledby="legacy-title">
+            <div>
+              <p class="eyebrow">Chapter 02 · Linux Installation and Usage</p>
+              <h2 id="legacy-title">Legacy activity without a MAST match</h2>
+              <div class="meta"><span>Legacy course: <b>Section MW Fall</b></span><span>Due date: <b>Sep 26, 2025</b></span><span>Points: <b>15</b></span><span>MAST match: <b>No matching activity</b></span></div>
+            </div>
+            <span class="badge">Not moved</span>
+            <p class="explanation">This activity has no direct match in the latest MAST course and was not moved automatically. Choose a related MAST activity as a replacement, or mark this legacy activity as reviewed and handle it separately.</p>
+          </section>
+          <section aria-labelledby="suggestions-title">
+            <div class="section-head"><h2 id="suggestions-title">Possible replacements from your Learning Path</h2><p>Choose a related activity if you want it to take the place of the unmatched legacy activity.</p></div>
+            <div class="suggestions">
+              <article class="suggestion"><p class="eyebrow">Chapter 02 · Practice</p><h3>File management knowledge check</h3><p>Review Linux file system navigation, installation choices, and common command-line tasks.</p><button class="select" type="button" aria-pressed="false">Select as replacement</button></article>
+              <article class="suggestion"><p class="eyebrow">Chapter 02 · Scenario</p><h3>File permissions scenario</h3><p>Apply Linux permissions and ownership concepts to a practical troubleshooting scenario.</p><button class="select" type="button" aria-pressed="false">Select as replacement</button></article>
+            </div>
+          </section>
+          <div class="footer"><p>Done reviewing? Mark this unmatched legacy activity as reviewed.</p><button class="done" id="mark-reviewed" type="button">Mark as Reviewed</button></div>
+          <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        </main>
+      </div>
+    </div>
+
+    <div class="preview-overlay" id="activity-preview-modal" hidden>
+      <section class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-activity-title">
+        <div class="preview-heading">
+          <h2 id="preview-activity-title"></h2>
+          <button class="preview-close" id="close-activity-preview" type="button" aria-label="Close activity preview">×</button>
+        </div>
+        <div class="preview-frame">
+          <div class="preview-toolbar">
+            <div class="preview-toggle" aria-label="Preview audience">
+              <button type="button" data-preview-mode="instructor" aria-pressed="false">View as Instructor</button>
+              <button type="button" data-preview-mode="student" aria-pressed="true">✓ View as Student</button>
+            </div>
+            <div class="preview-tool-icons" aria-hidden="true"><span>▣</span><span>✎</span></div>
+            <span class="preview-details">Activity Details&nbsp; ⌄</span>
+          </div>
+          <div class="preview-progress">
+            <div class="preview-progress-meta"><span id="preview-question-count">1 of 3</span><span>1 Point</span></div>
+            <div class="preview-progress-track"><div class="preview-progress-fill" id="preview-progress-fill"></div></div>
+          </div>
+          <div class="preview-question-layout">
+            <div class="preview-question">
+              <p class="preview-prompt" id="preview-question-prompt"></p>
+              <div class="preview-options" id="preview-answer-options" role="radiogroup" aria-label="Answer choices"></div>
+            </div>
+            <aside class="preview-side-tools" aria-label="Activity tools"><span aria-hidden="true">☷</span><span aria-hidden="true">♙</span><span aria-hidden="true">⚑</span><span aria-hidden="true" style="margin-top:auto">‹</span></aside>
+          </div>
+          <div class="preview-pager">
+            <button id="preview-previous" type="button" aria-label="Previous question">←</button>
+            <button type="button" class="current" aria-current="page">1</button>
+            <button type="button" aria-label="Question 2">2</button>
+            <button type="button" aria-label="Question 3">3</button>
+            <button type="button" aria-label="Question 4">4</button>
+            <button type="button" aria-label="Question 5">5</button>
+            <button type="button" aria-label="Question 6">6</button>
+            <button type="button" aria-label="Question 7">7</button>
+            <button type="button" aria-label="Question 8">8</button>
+            <button type="button" aria-label="Question 9">9</button>
+            <button type="button" aria-label="Question 10">10</button>
+            <button id="preview-next" class="next" type="button">Next&nbsp; →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="assignment-overlay" id="replacement-settings-modal" hidden>
+      <section class="assignment-modal" role="dialog" aria-modal="true" aria-labelledby="assignment-modal-title">
+        <h2 class="assignment-heading" id="assignment-modal-title">Assign: replacement activity</h2>
+        <button class="assignment-close" id="close-replacement-settings" type="button" aria-label="Close settings">×</button>
+        <div class="assignment-tabs" role="tablist" aria-label="Assignment setup">
+          <button type="button" role="tab" aria-selected="true" data-settings-tab="details">▤ &nbsp;Assignment Details</button>
+          <button type="button" role="tab" aria-selected="false" data-settings-tab="settings">⚙ &nbsp;Settings</button>
+          <button type="button" role="tab" aria-selected="false" data-settings-tab="accommodations">♙ &nbsp;Student Accommodation</button>
+        </div>
+        <div class="assignment-fields" id="assignment-fields">
+          <label class="assignment-field full">Title *<input id="replacement-title" type="text" required /></label>
+          <label class="assignment-field full">Description<textarea id="replacement-description">Replacement activity selected during migration.</textarea></label>
+          <label class="assignment-field">Date Available<input id="replacement-available" type="date" /></label>
+          <label class="assignment-field">Date Due<input id="replacement-due" type="date" /></label>
+          <label class="assignment-field">Total Points Possible<input id="replacement-points" type="number" min="0" step="1" value="15" /><span class="assignment-help">Matched activities carry over legacy due dates and points. Adjust them here if needed.</span></label>
+          <label class="assignment-field">Academic Integrity<select id="replacement-integrity"><option>No cheating deterrence</option><option>Require honor code acknowledgement</option><option>Enable plagiarism check</option></select></label>
+          <div class="assignment-field full" id="settings-extra" hidden><label class="assignment-check">Shuffle answer choices <input type="checkbox" id="replacement-shuffle" /></label><label class="assignment-check">Allow multiple attempts <input type="checkbox" id="replacement-attempts" checked /></label></div>
+          <p class="assignment-help full" id="accommodation-note" hidden>Student accommodation settings from the legacy course will carry over where available.</p>
+        </div>
+        <div class="assignment-actions"><button id="cancel-replacement-settings" type="button">Cancel</button><button class="confirm" id="confirm-replacement-settings" type="button">Confirm</button></div>
+      </section>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const isUpdateReview = params.get("reviewType") === "update";
+      const activityName = params.get("activity");
+      const sectionName = params.get("section");
+      let replacementChoices = [];
+      try { replacementChoices = JSON.parse(params.get("suggestions") || "[]"); } catch { replacementChoices = []; }
+      const backParams = new URLSearchParams(location.search);
+      ["activity", "section", "reviewType"].forEach((key) => backParams.delete(key));
+      document.getElementById("back").href = `/migration-overview.html${backParams.size ? `?${backParams}` : ""}`;
+      if (isUpdateReview && activityName) {
+        document.querySelector(".legacy-card .eyebrow").textContent = sectionName || "Learning Path activity";
+        document.getElementById("legacy-title").textContent = activityName;
+        document.querySelector(".legacy-card .meta").innerHTML = `<span>Course: <b>Section MW Fall</b></span><span>Learning Path folder: <b>${sectionName || "Linux+"}</b></span><span>Content version: <b>Latest MindTap content</b></span><span>State: <b>Needs review or update</b></span>`;
+        document.querySelector(".legacy-card .badge").textContent = "Needs update";
+        document.querySelector(".legacy-card .explanation").textContent = "Review this activity in the latest MindTap content. Matched course settings, including due dates and point values, carry over automatically; check the activity details before completing the move.";
+        const suggestionSection = document.querySelector("section[aria-labelledby='suggestions-title']");
+        suggestionSection.innerHTML = `<div class="section-head"><h2 id="suggestions-title">Suggested replacements from this folder</h2><p>These activities are already in the same Learning Path folder and may be a closer fit.</p></div><div class="suggestions" id="replacement-choices"></div>`;
+        const choices = document.getElementById("replacement-choices");
+        replacementChoices.filter((name) => name !== activityName).slice(0, 3).forEach((name) => {
+          const card = document.createElement("article");
+          card.className = "suggestion";
+          const eyebrow = document.createElement("p");
+          eyebrow.className = "suggestion-folder";
+          eyebrow.textContent = sectionName || "Learning Path folder";
+          const title = document.createElement("button");
+          title.className = "preview-title";
+          title.type = "button";
+          title.dataset.previewActivity = name;
+          title.setAttribute("aria-label", `Preview ${name}`);
+          title.textContent = name;
+          const description = document.createElement("p");
+          description.textContent = "This activity is in the same folder. Review its content to decide whether it is a suitable replacement.";
+          const select = document.createElement("button");
+          select.className = "select";
+          select.type = "button";
+          select.setAttribute("aria-pressed", "false");
+          select.textContent = "Select as replacement";
+          card.append(eyebrow, title, description, select);
+          choices.append(card);
+        });
+        if (!choices.children.length) choices.innerHTML = `<p>No suggested alternatives were found in this folder. You can still review the activity and mark it as reviewed.</p>`;
+        document.querySelector(".footer p").textContent = "Done reviewing? Mark this activity as reviewed, or select a replacement above.";
+      }
+      const resetParams = new URLSearchParams(location.search);
+      ["titleStepComplete", "titleEdition", "needsUpdate", "activity", "section", "reviewType", "suggestions", "course"].forEach((key) => resetParams.delete(key));
+      const resetUrl = new URL("/select-title.html", location.origin);
+      resetUrl.search = resetParams.toString();
+      document.querySelector(".logo-link").href = resetUrl.href;
+      document.querySelectorAll(".nav a").forEach((link) => {
+        const destination = new URL(link.href);
+        if (destination.origin === location.origin && !destination.hash) {
+          destination.search = location.search;
+          link.href = destination.href;
+        }
+      });
+      const previewModal = document.getElementById("activity-preview-modal");
+      const previewTitle = document.getElementById("preview-activity-title");
+      const previewPrompt = document.getElementById("preview-question-prompt");
+      const previewOptions = document.getElementById("preview-answer-options");
+      const previewCount = document.getElementById("preview-question-count");
+      const previewFill = document.getElementById("preview-progress-fill");
+      let activePreviewQuestions = [];
+      let previewQuestionIndex = 0;
+      const getPreviewQuestions = (name) => {
+        if (/process/i.test(name)) return [
+          { prompt: "Which command can display a snapshot of running processes?", answers: ["ps", "chmod", "mkdir", "mount"] },
+          { prompt: "Which signal is commonly used to request a process to stop?", answers: ["SIGTERM", "SIGINFO", "SIGPRINT", "SIGMOUNT"] },
+          { prompt: "Which command can help monitor processes interactively?", answers: ["top", "touch", "tar", "tee"] },
+        ];
+        if (/network|cloud/i.test(name)) return [
+          { prompt: "Which command can display network interface addresses on Linux?", answers: ["ip addr", "lsblk", "chmod", "journalctl"] },
+          { prompt: "Which file commonly configures DNS resolver settings?", answers: ["/etc/resolv.conf", "/etc/passwd", "/etc/fstab", "/etc/hosts.allow"] },
+          { prompt: "Which protocol automatically assigns IP configuration to a host?", answers: ["DHCP", "SSH", "NTP", "SFTP"] },
+        ];
+        if (/security|permission|acl/i.test(name)) return [
+          { prompt: "Which command changes permissions on a Linux file?", answers: ["chmod", "chown", "grep", "pwd"] },
+          { prompt: "Which permission allows a user to run a file as a program?", answers: ["Execute", "Read", "Write", "List"] },
+          { prompt: "Which command changes the owner of a file?", answers: ["chown", "chmod", "find", "cat"] },
+        ];
+        if (/shell/i.test(name)) return [
+          { prompt: "Which character sends the output of one command to another command?", answers: ["|", "&", ";", "#"] },
+          { prompt: "Which command prints the current working directory?", answers: ["pwd", "cd", "ls", "grep"] },
+          { prompt: "Which command searches text for a matching pattern?", answers: ["grep", "touch", "mkdir", "whoami"] },
+        ];
+        return [
+          { prompt: "Which command lists files and directories in the current location?", answers: ["ls", "pwd", "chmod", "grep"] },
+          { prompt: "Which command displays the current working directory?", answers: ["pwd", "ls", "cd", "chmod"] },
+          { prompt: "Which command searches for files by name?", answers: ["find", "echo", "whoami", "clear"] },
+        ];
+      };
+      const renderPreviewQuestion = () => {
+        const question = activePreviewQuestions[previewQuestionIndex];
+        previewCount.textContent = `${previewQuestionIndex + 1} of ${activePreviewQuestions.length}`;
+        previewFill.style.width = `${((previewQuestionIndex + 1) / activePreviewQuestions.length) * 100}%`;
+        previewPrompt.textContent = question.prompt;
+        previewOptions.replaceChildren();
+        question.answers.forEach((answer, index) => {
+          const label = document.createElement("label");
+          label.className = "preview-option";
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "preview-answer";
+          input.value = String(index);
+          const text = document.createElement("span");
+          text.textContent = answer;
+          label.append(input, text);
+          previewOptions.append(label);
+        });
+        document.getElementById("preview-previous").disabled = previewQuestionIndex === 0;
+      };
+      const openActivityPreview = (name) => {
+        previewTitle.textContent = name;
+        activePreviewQuestions = getPreviewQuestions(name);
+        previewQuestionIndex = 0;
+        renderPreviewQuestion();
+        previewModal.hidden = false;
+        document.getElementById("close-activity-preview").focus();
+      };
+      const closeActivityPreview = () => { previewModal.hidden = true; };
+      document.querySelectorAll(".preview-title").forEach((button) => button.addEventListener("click", () => openActivityPreview(button.dataset.previewActivity)));
+      document.getElementById("close-activity-preview").addEventListener("click", closeActivityPreview);
+      previewModal.addEventListener("click", (event) => { if (event.target === previewModal) closeActivityPreview(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !previewModal.hidden) closeActivityPreview(); });
+      document.getElementById("preview-previous").addEventListener("click", () => { if (previewQuestionIndex > 0) { previewQuestionIndex -= 1; renderPreviewQuestion(); } });
+      document.getElementById("preview-next").addEventListener("click", () => { if (previewQuestionIndex < activePreviewQuestions.length - 1) { previewQuestionIndex += 1; renderPreviewQuestion(); } });
+      document.querySelectorAll("[data-preview-mode]").forEach((button) => button.addEventListener("click", () => {
+        document.querySelectorAll("[data-preview-mode]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      }));
+      const notice = document.getElementById("notice");
+      const notificationPanel = document.getElementById("notifications");
+      const notificationToggle = document.getElementById("notifications-toggle");
+      const setNotificationsOpen = (open) => { notificationPanel.hidden = !open; notificationToggle.setAttribute("aria-expanded", String(open)); };
+      notificationToggle.addEventListener("click", () => setNotificationsOpen(notificationPanel.hidden));
+      document.getElementById("close-notifications").addEventListener("click", () => setNotificationsOpen(false));
+      const settingsModal = document.getElementById("replacement-settings-modal");
+      let pendingReplacement = null;
+      const showSettingsTab = (tabName) => {
+        document.querySelectorAll("[data-settings-tab]").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.settingsTab === tabName)));
+        document.querySelectorAll("#assignment-fields > .assignment-field").forEach((field) => { field.hidden = tabName !== "details"; });
+        document.getElementById("settings-extra").hidden = tabName !== "settings";
+        document.getElementById("accommodation-note").hidden = tabName !== "accommodations";
+      };
+      const closeSettingsModal = () => { settingsModal.hidden = true; pendingReplacement = null; };
+      document.querySelectorAll("[data-settings-tab]").forEach((tab) => tab.addEventListener("click", () => showSettingsTab(tab.dataset.settingsTab)));
+      document.getElementById("close-replacement-settings").addEventListener("click", closeSettingsModal);
+      document.getElementById("cancel-replacement-settings").addEventListener("click", closeSettingsModal);
+      settingsModal.addEventListener("click", (event) => { if (event.target === settingsModal) closeSettingsModal(); });
+      document.getElementById("confirm-replacement-settings").addEventListener("click", () => {
+        if (!pendingReplacement) return;
+        pendingReplacement.button.setAttribute("aria-pressed", "true");
+        pendingReplacement.button.textContent = "Selected as replacement";
+        document.querySelectorAll("#replacement-choices .select").forEach((other) => {
+          if (other !== pendingReplacement.button) { other.setAttribute("aria-pressed", "false"); other.textContent = "Select as replacement"; }
+        });
+        const dueDate = document.getElementById("replacement-due").value;
+        const points = document.getElementById("replacement-points").value;
+        notice.textContent = `${pendingReplacement.name} is selected as the replacement. Due date${dueDate ? `: ${dueDate}` : " unchanged"}; points: ${points || "unchanged"}.`;
+        closeSettingsModal();
+      });
+      document.querySelectorAll(".select").forEach((button) => {
+        button.addEventListener("click", () => {
+          const name = button.closest(".suggestion").querySelector(".preview-title")?.textContent || button.closest(".suggestion").querySelector("h3").textContent;
+          pendingReplacement = { button, name };
+          document.getElementById("assignment-modal-title").textContent = `Assign: ${name}`;
+          document.getElementById("replacement-title").value = name;
+          document.getElementById("replacement-due").value = "";
+          document.getElementById("replacement-points").value = document.querySelector(".legacy-card .meta")?.textContent.match(/Points:\s*(\d+)/)?.[1] || "15";
+          showSettingsTab("details");
+          settingsModal.hidden = false;
+          document.getElementById("replacement-title").focus();
+        });
+      });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !settingsModal.hidden) closeSettingsModal(); });
+      document.getElementById("mark-reviewed").addEventListener("click", (event) => {
+        event.currentTarget.textContent = "Reviewed";
+        event.currentTarget.disabled = true;
+        notice.textContent = isUpdateReview ? "This activity is marked as reviewed." : "This unmatched legacy activity is marked as reviewed.";
+      });
+    </script>
+  </body>
+</html>

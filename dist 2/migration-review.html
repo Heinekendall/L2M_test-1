@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Review MAST migration</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #303030;
+        background: #f5f5f5;
+        font:
+          16px/1.45 Arial,
+          Helvetica,
+          sans-serif;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 72px 220px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .global-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px 0;
+        background: #344955;
+        color: white;
+        text-align: center;
+        font-size: 12px;
+      }
+      .global-nav div {
+        padding: 12px 4px;
+      }
+      .course-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 34px 22px;
+        border-right: 1px solid #d4d4d4;
+        background: white;
+        color: #0670c5;
+      }
+      .course-nav .active {
+        border-left: 3px solid #344955;
+        padding-left: 10px;
+        color: #303030;
+      }
+      .main {
+        min-width: 0;
+        height: 100vh;
+        padding: 28px;
+        overflow: hidden;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        width: min(980px, 100%);
+        height: calc(100vh - 56px);
+        min-height: 0;
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid #d4d4d4;
+        background: white;
+        box-shadow: 0 1px 5px #00000012;
+      }
+      .app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+        flex: 0 0 64px;
+        padding: 0 24px;
+        border-bottom: 1px solid #d4d4d4;
+        background: #f8fafc;
+      }
+      .brand {
+        min-width: 0;
+        overflow: hidden;
+        color: #0b1f3a;
+        font-size: 14px;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .profile {
+        flex: none;
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        margin-left: 16px;
+        border-radius: 50%;
+        background: #e9eef4;
+        color: #0b1f3a;
+        font-weight: 700;
+      }
+      .steps {
+        display: flex;
+        gap: 28px;
+        padding: 18px 34px;
+        border-bottom: 1px solid #e0e0e0;
+        color: #666;
+        font-size: 14px;
+      }
+      .steps span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .steps b {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid #999;
+        border-radius: 50%;
+        font-size: 12px;
+      }
+      .steps [aria-current="step"] {
+        color: #191d58;
+        font-weight: 700;
+      }
+      .steps [aria-current="step"] b,
+      .steps [data-complete="true"] b {
+        border-color: #2b33b7;
+        background: #2b33b7;
+        color: white;
+      }
+      .content {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 28px 36px 36px;
+      }
+      .eyebrow {
+        margin-bottom: 6px;
+        color: #555;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0 0 8px;
+        color: #454545;
+        font-size: 27px;
+        line-height: 1.25;
+      }
+      .intro {
+        margin: 0 0 22px;
+        color: #555;
+      }
+      .match-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0 0 20px;
+      }
+      .match-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 18px 20px;
+        border: 1px solid #b7d8e9;
+        border-radius: 8px;
+        background: #eef8fc;
+      }
+      .match-card.rework {
+        border-color: #e8d0a5;
+        background: #fff8ec;
+      }
+      .match-card strong {
+        color: #006298;
+        font-size: 30px;
+        line-height: 34px;
+      }
+      .match-card.rework strong {
+        color: #7b4c00;
+      }
+      .match-card h2 {
+        margin: 0 0 5px;
+        font-size: 17px;
+        line-height: 22px;
+      }
+      .match-card p {
+        margin: 0;
+        color: #555;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .carryover {
+        margin-bottom: 24px;
+        padding: 18px 20px;
+        border: 1px solid #b7d8e9;
+        border-radius: 8px;
+        background: #eef8fc;
+      }
+      .edition-target {
+        margin: 0 0 22px;
+        padding: 18px 22px;
+        border-radius: 8px;
+        background: #191d58;
+        color: white;
+      }
+      .edition-target h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      .edition-target p {
+        margin: 0 0 6px;
+        font-weight: 700;
+      }
+      .edition-target small {
+        color: #e1e4ff;
+      }
+      .carryover h2,
+      .section h2 {
+        margin: 0 0 8px;
+        font-size: 19px;
+      }
+      .carryover p {
+        margin: 8px 0 0;
+        font-size: 15px;
+        line-height: 22px;
+      }
+      .carry-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 28px;
+        margin: 0;
+        padding-left: 20px;
+      }
+      .section {
+        margin-top: 20px;
+        padding: 20px;
+        border: 1px solid #d4d4d4;
+        border-radius: 8px;
+      }
+      .section > p {
+        margin: 0 0 12px;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        vertical-align: 2px;
+      }
+      .badge.new {
+        background: #e7f4eb;
+        color: #25633c;
+      }
+      .badge.replace {
+        background: #fff2dc;
+        color: #7b4c00;
+      }
+      .activity {
+        padding: 14px 0;
+        border-top: 1px solid #e2e2e2;
+      }
+      .activity:first-of-type {
+        border-top: 0;
+      }
+      .activity-title {
+        margin-bottom: 12px;
+        font-weight: 700;
+      }
+      .arrow {
+        padding: 0 8px;
+        color: #626262;
+      }
+      .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 9px 0;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .option input {
+        margin: 4px 0 0;
+        accent-color: #2b33b7;
+      }
+      .option small {
+        display: block;
+        color: #666;
+      }
+      .example-note {
+        margin-top: 16px;
+        color: #666;
+        font-size: 12px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .field.full {
+        grid-column: 1 / -1;
+      }
+      .field input {
+        min-height: 42px;
+        padding: 8px 12px;
+        border: 1px solid #888;
+        border-radius: 6px;
+        font: inherit;
+        font-weight: 400;
+      }
+      .summary-list {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .summary-list li {
+        padding: 12px 14px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        background: #fafafa;
+      }
+      .success {
+        padding: 22px;
+        border: 1px solid #b7d8e9;
+        border-radius: 8px;
+        background: #eef8fc;
+      }
+      .success h2 {
+        margin-top: 0;
+      }
+      .footer {
+        display: flex;
+        flex-shrink: 0;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 28px;
+        background: #191d58;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .back,
+      .next {
+        min-height: 44px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      .back {
+        background: transparent;
+        color: white;
+      }
+      .next {
+        background: #2b33b7;
+        color: white;
+      }
+      .next:disabled {
+        background: #aaaed4;
+        cursor: not-allowed;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 64px minmax(0, 1fr);
+        }
+        .course-nav {
+          display: none;
+        }
+        .main {
+          height: 100vh;
+          padding: 14px;
+        }
+        .app {
+          height: calc(100vh - 28px);
+          min-height: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .match-summary {
+          grid-template-columns: 1fr;
+        }
+        .content {
+          padding: 22px 18px;
+        }
+        .steps {
+          gap: 10px;
+          overflow: auto;
+          padding: 14px;
+        }
+        .steps span {
+          white-space: nowrap;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .field.full {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="global-nav" aria-label="Canvas navigation">
+        <div>▦<br />Canvas</div>
+        <div>⌂<br />Account</div>
+        <div>⚙<br />Admin</div>
+        <div>▣<br />Courses</div>
+        <div>？<br />Help</div>
+      </aside>
+      <nav class="course-nav" aria-label="Course navigation">
+        <span>Home</span><span>Announcements</span><span>Assignments</span
+        ><span>Discussions</span><span>Grades</span><span>People</span
+        ><span>Pages</span><span class="active">Cengage</span><span>Files</span
+        ><span>Syllabus</span><span>Outcomes</span><span>Rubrics</span
+        ><span>Quizzes</span><span>Modules</span>
+      </nav>
+      <main class="main">
+        <section class="app" aria-label="MAST course migration">
+          <header class="app-header">
+            <span class="brand">CompTIA Linux+ and LPIC-1 Guide to Linux Certification</span>
+            <span class="profile" aria-label="Kendall Heine">KH</span>
+          </header>
+          <nav class="steps" aria-label="Migration progress">
+            <span data-step="1" data-complete="true"
+              ><b>1</b>Select MAST content</span
+            ><span data-step="2" data-complete="true"
+              ><b>2</b>Select legacy course</span
+            ><span data-step="3" aria-current="step"
+              ><b>3</b>Review changes</span
+            ><span data-step="4"><b>4</b>Course details</span>
+          </nav>
+          <section id="review" class="content">
+            <div class="eyebrow">MindTap Migration</div>
+            <h1>Review the new MindTap content changes</h1>
+            <p class="intro">
+              Review the migration summary. Matched activities and course
+              settings will carry over; the remaining content may need review or
+              rework.
+            </p>
+            <section class="match-summary" aria-label="Content match summary">
+              <article class="match-card">
+                <strong>80%</strong>
+                <div>
+                  <h2>Match automatically</h2>
+                  <p>
+                    Existing activities can carry due dates, point values, and
+                    assignment settings into the latest MindTap.
+                  </p>
+                </div>
+              </article>
+              <article class="match-card rework">
+                <strong>20%</strong>
+                <div>
+                  <h2>Needs review or rework</h2>
+                  <p>
+                    New or changed content may need review or rework after the
+                    move.
+                  </p>
+                </div>
+              </article>
+            </section>
+            <section class="edition-target" aria-label="Selected MAST content">
+              <h2>Moving to the latest MindTap course</h2>
+              <p>
+                CompTIA Linux+ and LPIC-1 Guide to Linux Certification · New
+                edition
+              </p>
+              <small
+                >Summer 2026 is the older edition; availability ends July 31,
+                2026.</small
+              >
+            </section>
+
+          </section>
+          <section id="details" class="content" hidden>
+            <div class="eyebrow">
+              MAST migration · <span class="course-name">Summer Linux</span>
+            </div>
+            <h1>Confirm course details</h1>
+            <p class="intro">
+              The values below are copied from your legacy course. Edit them if
+              needed.
+            </p>
+            <section class="carryover">
+              <h2>Due dates and settings updated</h2>
+              <p>
+                All course dates and settings are applied to MAST. Matched
+                activities keep their due dates and points; review the remaining
+                20% before finalizing.
+              </p>
+            </section>
+            <div class="form-grid">
+              <label class="field full"
+                >Course name<input
+                  id="course-name"
+                  value="Summer Linux — MAST" /></label
+              ><label class="field"
+                >Course start date<input value="05/25/2026" /></label
+              ><label class="field"
+                >Course end date<input value="07/20/2026" /></label
+              ><label class="field full"
+                >Time zone<input value="America/Denver"
+              /></label>
+            </div>
+          </section>
+          <section id="complete" class="content" hidden>
+            <div class="eyebrow">
+              MAST migration · <span class="course-name">Summer Linux</span>
+            </div>
+            <div class="success">
+              <h1>Migration choices ready</h1>
+              <p>
+                Your selected MAST edition, content decisions, and preserved
+                course settings are summarized. The migrated course is ready for
+                final review.
+              </p>
+            </div>
+            <ul id="final-summary" class="summary-list"></ul>
+          </section>
+          <footer class="footer">
+            <button id="back" class="back" type="button">&lt; Back</button
+            ><button id="next" class="next" type="button" disabled>
+              Open Learning Path
+            </button>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const course = params.get("course") || "Summer Linux";
+      document
+        .querySelectorAll("#course-label, .course-name")
+        .forEach((node) => (node.textContent = course));
+      document.querySelector("#course-name").value = `${course} — MAST`;
+      const review = document.querySelector("#review");
+      const details = document.querySelector("#details");
+      const complete = document.querySelector("#complete");
+      const next = document.querySelector("#next");
+      const back = document.querySelector("#back");
+      let step = "review";
+      const updateButton = () => {
+        next.disabled = false;
+        next.textContent =
+          step === "review"
+            ? "Finish"
+            : step === "details"
+              ? "Review migration summary"
+              : "Finish";
+        back.hidden = step === "complete";
+      };
+      const selections = [
+        "80% of activities match automatically",
+        "20% need review or rework",
+        "Due dates and course settings are updated for MAST",
+      ];
+      const populateList = (list, items) => {
+        list.replaceChildren(
+          ...items.map((item) => {
+            const entry = document.createElement("li");
+            entry.textContent = item;
+            return entry;
+          }),
+        );
+      };
+      const showSummary = (target) => {
+        populateList(document.querySelector("#final-summary"), [
+          `Legacy course: ${course}`,
+          "80% of activities match automatically; 20% need review or rework",
+          "Due dates and course settings: updated for MAST",
+          ...selections,
+        ]);
+        review.hidden = target !== "review";
+        details.hidden = target !== "details";
+        complete.hidden = target !== "complete";
+        step = target;
+        document.querySelectorAll("[data-step]").forEach((item) => {
+          const number = Number(item.dataset.step);
+          item.toggleAttribute(
+            "aria-current",
+            number === (target === "review" ? 3 : target === "details" ? 4 : 4),
+          );
+          item.dataset.complete = String(
+            number < (target === "review" ? 3 : 4),
+          );
+        });
+        updateButton();
+      };
+      back.addEventListener("click", () =>
+        step === "details" ? showSummary("review") : history.back(),
+      );
+      next.addEventListener("click", () => {
+        if (step === "review") {
+          const learningPathParams = new URLSearchParams(location.search);
+          ["course", "titleEdition"].forEach((key) =>
+            learningPathParams.delete(key),
+          );
+          learningPathParams.set("titleStepComplete", "true");
+          if (!learningPathParams.has("snapshotId"))
+            learningPathParams.set("snapshotId", "204465");
+          if (!learningPathParams.has("id"))
+            learningPathParams.set("id", "43891916");
+          if (!learningPathParams.has("eISBN"))
+            learningPathParams.set("eISBN", "9798214027715");
+          location.href = `/learning-path/?${learningPathParams.toString()}`;
+          return;
+        }
+
+        if (step === "details") {
+          showSummary("complete");
+          return;
+        }
+
+        history.back();
+      });
+      updateButton();
+    </script>
+  </body>
+</html>

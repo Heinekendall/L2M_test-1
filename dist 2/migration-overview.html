@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Migration overview · MindTap</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root { font-family: Arial, Helvetica, sans-serif; color: #0b1f3a; background: #f4f7fa; }
+      body { margin: 0; min-height: 100vh; }
+      button, a { font: inherit; }
+      .app { min-height: 100vh; display: grid; grid-template-columns: 234px minmax(0, 1fr); }
+      aside { background: #ffffff; border-right: 1px solid #d7e0e8; padding: 16px 12px; }
+      .logo-link { display: block; width: 150px; height: 40px; margin: 0 8px 22px; }
+      .logo { display: block; width: 150px; height: 40px; object-fit: contain; object-position: left center; }
+      .nav { display: grid; gap: 4px; }
+      .nav a { display: flex; align-items: center; gap: 12px; min-height: 40px; color: #0b1f3a; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+      .nav-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .nav a.active { background: #dce7f2; }
+      .nav a:hover { background: #eef3f7; }
+      .nav hr { width: calc(100% - 8px); margin: 12px 4px; border: 0; border-top: 1px solid #aeb8c2; }
+      .nav a:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #216bff; outline-offset: 2px; }
+      .main { min-width: 0; }
+      header { position:sticky; top:0; z-index:10; height:64px; background:#fff; border-bottom:1px solid #dee5ee; display:flex; align-items:center; gap:24px; padding:0 20px; }
+      .course-select { display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(561px,65%); min-width:0; height:40px; padding:0 12px; border:1px solid #8b99aa; border-radius:8px; background:#fff; color:#0b1f3a; font-size:14px; font-weight:400; text-align:left; cursor:pointer; }
+      .course-select span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .course-chevron { flex:none; font-size:14px; }
+      .head-spacer { flex:1; }
+      .header-icon { position:relative; display:grid; place-items:center; width:32px; height:36px; padding:0; border:0; background:transparent; color:#007d95; cursor:pointer; }
+      .header-icon svg { width:20px; height:20px; }
+      .count { position:absolute; top:-1px; right:-3px; min-width:16px; height:16px; display:grid; place-items:center; padding:0 4px; border-radius:10px; background:#2551c9; color:#fff; font-size:10px; font-weight:700; }
+      .header-icon .count { top:-1px; right:-3px; }
+      .profile { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #e9eef4; display: grid; place-items: center; font-weight: 700; }
+      .notifications { position:absolute; top:55px; right:72px; width:310px; padding:14px; background:#fff; border:1px solid #c9d4df; border-radius:9px; box-shadow:0 8px 24px #0b1f3a24; }
+      .notifications[hidden] { display:none; }
+      .notification-title { display:flex; justify-content:space-between; align-items:center; margin:0 0 10px; font-size:13px; }
+      .notification-title button { border:0; background:none; color:#53677d; cursor:pointer; }
+      .notification-card { display:block; width:100%; padding:10px 0; border:0; border-top:1px solid #e1e7ed; background:#fff; text-align:left; color:#243b53; cursor:pointer; }
+      .notification-card strong { display:block; margin-bottom:5px; color:#0b1f3a; font-size:12px; }
+      .notification-card span { font-size:11px; line-height:1.45; }
+      main { padding: 28px 32px 44px; max-width: 1440px; margin: 0 auto; }
+      .topline { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 14px; }
+      h1 { margin: 0; font-size: 20px; }
+      .compared { font-size: 12px; color: #53677d; }
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px 18px 16px; border: 1px solid #d5e0e9; border-radius: 8px; background: #fff; box-shadow: 0 2px 5px #0b1f3a0d; }
+      .stat { min-height: 60px; display: flex; align-items: center; gap: 11px; padding: 9px 11px; border: 1px solid #d5e0e9; border-radius: 6px; color: #53677d; font-size: 11px; }
+      .stat strong { color: #26764e; font-size: 22px; }
+      .stat:nth-child(2) strong { color: #6e4bb0; }
+      .stat:nth-child(3) strong { color: #0086a6; }
+      .stat.review { border-color: #edbd61; background: #fffaf0; cursor: pointer; text-align: left; }
+      .stat.review strong { color: #a56300; }
+      .stat.review span { display: grid; gap: 3px; }
+      .stat.review b { color: #875400; font-size: 10px; }
+      .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 22px 0 10px; }
+      .section-head h2 { font-size: 18px; margin: 0 0 4px; }
+      .section-head p { margin: 0; font-size: 12px; color: #53677d; }
+      .filter-status { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 10px 12px; border: 1px solid #edbd61; border-radius: 6px; background: #fffaf0; color: #5c4a2c; font-size: 12px; }
+      .filter-status[hidden] { display: none; }
+      .filter-status button { border: 0; padding: 0; background: none; color: #006f8a; font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+      .legend { display: flex; gap: 12px; align-items: center; white-space: nowrap; font-size: 10px; color: #53677d; }
+      .legend span { display: flex; gap: 4px; align-items: center; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: #42a477; }
+      .dot.replace { background: #8b6ac2; }.dot.new { background: #1594ae; }.dot.review { background: #d58b13; }
+      .chapter { overflow: hidden; margin: 0 0 10px; border: 1px solid #d5e0e9; border-radius: 8px; background: #fff; box-shadow: 0 2px 5px #0b1f3a0d; }
+      .chapter-title { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #f8fafc; font-size: 12px; font-weight: 700; }
+      .chapter-title small { color: #53677d; font-weight: 400; }
+      .table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .table th { padding: 9px 12px; border-top: 1px solid #dce4eb; border-bottom: 1px solid #dce4eb; text-align: left; color: #61778d; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+      .table td { padding: 12px; border-bottom: 1px solid #e2e8ee; vertical-align: middle; font-size: 11px; }
+      .table tr:last-child td { border-bottom: 0; }
+      .table th:nth-child(1), .table td:nth-child(1) { width: 39%; }
+      .table th:nth-child(2), .table td:nth-child(2) { width: 39%; }
+      .table th:nth-child(3), .table td:nth-child(3) { width: 10%; }
+      .table th:nth-child(4), .table td:nth-child(4) { width: 12%; }
+      .activity { display: block; font-weight: 700; color: #27415e; }
+      .sub { display: block; margin-top: 3px; color: #61778d; font-size: 10px; }
+      .pill { display: inline-block; padding: 4px 9px; border-radius: 14px; background: #e8f4ed; color: #28714d; font-size: 10px; font-weight: 700; white-space: nowrap; }
+      .pill.replace { background: #f1ebfa; color: #6e4bb0; }.pill.new { background: #e7f5f8; color: #007f9d; }.pill.review { background: #fff1d7; color: #956000; }
+      .settings { color: #415b75; font-size: 10px; font-weight: 600; }
+      .row-new { background: #f3f9fb; }.row-review { background: #fffaf1; }
+      .review-link { display: block; margin-top: 4px; color: #007c9a; font-size: 10px; }
+      .review-folders { display: grid; gap: 10px; scroll-margin-top: 18px; }
+      .review-folder { overflow: hidden; border: 1px solid #d5e0e9; border-radius: 8px; background: #fff; box-shadow: 0 2px 5px #0b1f3a0d; }
+      .review-folder summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .review-folder summary small { color: #53677d; font-size: 10px; font-weight: 400; }
+      .review-item { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 16px; padding: 11px 14px; border-top: 1px solid #e2e8ee; }
+      .review-item-name { font-size: 11px; font-weight: 700; color: #27415e; }
+      .review-item-type { display: block; margin-top: 3px; color: #61778d; font-size: 10px; }
+      .review-item .pill { background: #fff1d7; color: #956000; }
+      .review-action { padding: 7px 10px; border: 1px solid #97b7c5; border-radius: 5px; color: #075d7c; background: #fff; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .review-action:hover { background: #eef7fa; }
+      .footer-note { margin: 16px 0 0; color: #61778d; font-size: 11px; }
+      .coverage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+      .coverage-card { min-height: 74px; padding: 12px 14px; border: 1px solid #d5e0e9; border-radius: 7px; background: #fff; }
+      .coverage-card strong { display: block; margin-bottom: 4px; color: #0b6590; font-size: 21px; }
+      .coverage-card span { color: #53677d; font-size: 11px; line-height: 1.35; }
+      .coverage-card.rework { border-color: #edbd61; background: #fffaf0; }
+      .coverage-card.rework strong { color: #a56300; }
+      button.coverage-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+      button.coverage-card:hover { box-shadow: 0 2px 7px #0b1f3a18; }
+      @media (max-width: 900px) { .app { grid-template-columns: 68px minmax(0, 1fr); } aside { padding: 12px 7px; } .logo-link { width: 44px; height: 40px; margin: 4px 5px 20px; }.logo { width: 44px; object-fit: cover; object-position: left; } .nav a { font-size: 0; padding: 11px 6px; text-align: center; }.nav a::first-letter { font-size: 15px; } main { padding: 20px 16px 32px; } .stats { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 10px; } .coverage { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+      @media (max-width: 620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.topline, .section-head { align-items: flex-start; flex-direction: column; } .legend { flex-wrap: wrap; }.table { min-width: 680px; }.chapter { overflow-x: auto; } .stats { grid-template-columns: 1fr 1fr; }.stat { gap: 7px; padding: 8px; } }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside aria-label="MindTap navigation">
+        <a class="logo-link" href="/select-title.html" aria-label="Restart migration at Select Title"><img class="logo" src="/cengage-mindtap-logo-2026.svg" alt="Cengage MindTap" /></a>
+        <nav class="nav">
+          <a href="/dashboard" aria-label="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Dashboard</span></a>
+          <a href="/learning-path/" class="active learning-path-link" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M9 4.5v15M12 8h4M12 12h4"/></svg><span>Learning Path</span></a>
+          <a href="/course-settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.7 2.9-2.2-.6-.2.1-1.2.7-.4 2.1h-3.4l-.4-2.1-1.2-.7-.2-.1-2.2.6-1.7-2.9 1.1-1.9.1-.1v-1.4l-.1-.1-1.1-1.9 1.7-2.9 2.2.6.2-.1 1.2-.7.4-2.1h3.4l.4 2.1 1.2.7.2.1 2.2-.6 1.7 2.9-1.1 1.9-.1.1z" transform="translate(0 -2) scale(1 .95)"/></svg><span>Course Settings</span></a>
+          <a href="/gradebook"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5h16v14z"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg><span>Gradebook</span></a>
+          <hr />
+          <a href="/more-tools"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="5" height="5"/><rect x="11" y="4" width="5" height="5"/><rect x="4" y="11" width="5" height="5"/><rect x="11" y="11" width="5" height="5"/><path d="M19 12v7m-3.5-3.5h7"/></svg><span>More Tools</span></a>
+          <a href="/support"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.9 1.7c-1.1 1-1.7 1.3-1.7 2.8M12 17h.01"/></svg><span>Support</span></a>
+        </nav>
+      </aside>
+      <div class="main">
+        <header>
+          <button class="course-select" type="button" aria-label="Current course: CompTIA Linux+ and LPIC-1 Guide to Linux Certification"><span>COMPTIA LINUX+ AND LPIC-1 GUIDE TO LINUX CERTIFICATION</span><span class="course-chevron" aria-hidden="true">⌄</span></button>
+          <div class="head-spacer"></div>
+          <button class="header-icon" type="button" aria-label="Open notifications" id="notifications-toggle" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count">2</span></button>
+          <button class="header-icon" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <div class="profile" aria-label="Kendall Heine">KH</div>
+          <section class="notifications" id="notifications" aria-label="Notifications" hidden><div class="notification-title"><strong>Notifications (2)</strong><button type="button" id="close-notifications" aria-label="Close notifications">×</button></div><button class="notification-card" type="button"><strong>New MAST edition available</strong><span>CompTIA Linux+ and LPIC-1 includes updated content and the MAST assignment delivery system.</span></button><button class="notification-card" type="button"><strong>Summer 2026 edition expires July 31</strong><span>The older edition will no longer be available after July 31, 2026. Move to the latest edition.</span></button></section>
+        </header>
+        <main>
+          <section class="overview" aria-labelledby="overview-title">
+            <div class="topline"><h1 id="overview-title">Migration overview</h1><span class="compared">174 Learning Path activities</span></div>
+            <div class="coverage" aria-label="Migration coverage for all 174 Learning Path activities">
+              <div class="coverage-card"><strong>174</strong><span>Activities across the selected Learning Path</span></div>
+              <div class="coverage-card"><strong>139 · 80%</strong><span>Match automatically. Existing due dates and points carry over.</span></div>
+              <button class="coverage-card rework" type="button" id="show-review" aria-label="Show the 35 activities that need updates"><strong>35 · 20%</strong><span>Activities need review or updates.</span></button>
+            </div>
+          </section>
+          <section aria-labelledby="changes-title" id="review-folders-section">
+            <div class="section-head"><div><h2 id="changes-title">35 activities need review or updates</h2><p>Activities are grouped in the Learning Path folders they belong to. Review each item or mark as reviewed.</p></div></div>
+            <div class="review-folders" id="review-folders" aria-label="35 activities grouped by Learning Path folder"></div>
+          </section>
+          <p class="footer-note">Matched activities keep their legacy due dates and point values. Review new or changed content before publishing the migrated course.</p>
+        </main>
+      </div>
+    </div>
+    <script>
+      const resetParams = new URLSearchParams(location.search);
+      ["titleStepComplete", "titleEdition", "needsUpdate", "activity", "section", "reviewType", "suggestions", "course"].forEach((key) => resetParams.delete(key));
+      const resetUrl = new URL("/select-title.html", location.origin);
+      resetUrl.search = resetParams.toString();
+      document.querySelector(".logo-link").href = resetUrl.href;
+      document.querySelectorAll(".nav a").forEach((link) => {
+        const destination = new URL(link.href);
+        if (destination.origin === location.origin && !destination.hash) {
+          destination.search = location.search;
+          link.href = destination.href;
+        }
+      });
+      const notificationPanel = document.getElementById("notifications");
+      const notificationToggle = document.getElementById("notifications-toggle");
+      const setNotificationsOpen = (open) => { notificationPanel.hidden = !open; notificationToggle.setAttribute("aria-expanded", String(open)); };
+      notificationToggle.addEventListener("click", () => setNotificationsOpen(notificationPanel.hidden));
+      document.getElementById("close-notifications").addEventListener("click", () => setNotificationsOpen(false));
+      const activitiesToReview = [
+        ["Chapter 1: Level Up - Introduction to Linux", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 3: Level Up - Managing Files and Directories", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 4: Level Up - Exploring Linux Filesystems", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 5: Level Up - Linux Filesystem Management", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 6: Level Up - Linux Server Deployment", "Level Up · XK0-006 Certification Exam"],
+        ["Quiz: Chapter 01 Introduction to Linux", "Chapter 01 · Introduction to Linux"],
+        ["Simulation 1-1: Overview of Linux", "Chapter 01 · Introduction to Linux"],
+        ["Chapter 7: Level Up - Working with the Shell", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 8: Level Up - System Initialization, X Windows, and Localization", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 2-1: Install Fedora Workstation Linux on a VM", "Chapter 02 · Linux Installation and Usage"],
+        ["Virtual Lab 2-1, Guided: Display Manpage Information by Using Sections", "Chapter 02 · Linux Installation and Usage"],
+        ["Quiz: Chapter 02 Linux Installation and Usage", "Chapter 02 · Linux Installation and Usage"],
+        ["Chapter 9: Level Up - Managing Linux Processes", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 10: Level Up - Common Administrative Tasks", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 3-1: Navigate the Linux Filesystem", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Virtual Lab 3-1, Guided: Search for Files by Using Wildcards", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Virtual Lab 3-2, Guided: Vim Fundamentals in Linux", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Virtual Lab 3-3, Guided: Edit Text Files in Linux", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Quiz: Chapter 03 Exploring Linux Filesystems", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Chapter 11: Level Up - Compression, System Backup, and Software Installation", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 12: Level Up - Network Configuration", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 13: Level Up - Configuring Network Services and Cloud Technologies", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 4-1: Create and Examine Directories", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-1, Advanced: Can You Manage Directories and Files in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-2, Guided: Configure Links in Linux", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-3, Advanced: Can You Use Find and Locate to Search for Files in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-4, Guided: Configure Standard Permissions in Linux", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-5, Advanced: Can You Configure ACL Permissions in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-6, Expert: Can You Configure Advanced Permissions in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Quiz: Chapter 04 Linux Filesystem Management", "Chapter 04 · Linux Filesystem Management"],
+        ["Chapter 14: Level Up - Security, Troubleshooting, and Performance", "Level Up · XK0-006 Certification Exam"],
+        ["Appendix B: Level Up - Finding Linux Resources on the Internet", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 5-1: Create Device Files", "Chapter 05 · Linux Filesystem Administration"],
+        ["Virtual Lab 5-1, Guided: Sort Files", "Chapter 05 · Linux Filesystem Administration"],
+        ["Virtual Lab 5-2, Guided: Manage Storage in Linux", "Chapter 05 · Linux Filesystem Administration"],
+      ];
+      const folderNames = {
+        "Chapter 01 · Introduction to Linux": "Chapter 01: Introduction to Linux",
+        "Chapter 02 · Linux Installation and Usage": "Chapter 02: Linux Installation and Usage",
+        "Chapter 03 · Exploring Linux Filesystems": "Chapter 03: Exploring Linux Filesystems",
+        "Chapter 04 · Linux Filesystem Management": "Chapter 04: Linux Filesystem Management",
+        "Chapter 05 · Linux Filesystem Administration": "Chapter 05: Linux Filesystem Administration",
+        "Level Up · XK0-006 Certification Exam": "Level Up to CompTIA Linux+ XK0-006 Certification Exam",
+      };
+      const grouped = new Map();
+      activitiesToReview.forEach(([name, section]) => {
+        const folder = folderNames[section];
+        if (!grouped.has(folder)) grouped.set(folder, []);
+        grouped.get(folder).push({name, section});
+      });
+      const folders = document.getElementById("review-folders");
+      grouped.forEach((items, folderName) => {
+        const folder = document.createElement("details");
+        folder.className = "review-folder";
+        folder.open = true;
+        const rows = items.map(({name, section}) => {
+          const reviewUrl = new URL("/review-activity.html", location.origin);
+          reviewUrl.search = location.search;
+          reviewUrl.searchParams.set("course", "Section MW Fall");
+          reviewUrl.searchParams.set("activity", name);
+          reviewUrl.searchParams.set("section", folderName);
+          reviewUrl.searchParams.set("reviewType", "update");
+          const alternatives = items.filter((item) => item.name !== name).map((item) => item.name);
+          reviewUrl.searchParams.set("suggestions", JSON.stringify(alternatives));
+          const type = name.startsWith("Chapter ") && name.includes("Level Up") ? "Level Up activity" : name.split(":", 1)[0];
+          return `<div class="review-item"><div><span class="review-item-name">${name}</span><span class="review-item-type">${type} · ${section}</span></div><span class="pill review">Needs update</span><a class="review-action" href="${reviewUrl.href}" target="_blank" rel="noopener">Review activity</a></div>`;
+        }).join("");
+        folder.innerHTML = `<summary><span>${folderName}</span><small>${items.length} activities need review or updates</small></summary>${rows}`;
+        folders.append(folder);
+      });
+      document.getElementById("show-review").addEventListener("click", () => {
+        document.getElementById("review-folders-section").scrollIntoView({behavior: "smooth", block: "start"});
+        history.replaceState(null, "", `${location.pathname}${location.search}#review-folders`);
+      });
+
+    </script>
+  </body>
+</html>

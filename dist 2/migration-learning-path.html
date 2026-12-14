@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Path · MindTap</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root { font-family: Arial, Helvetica, sans-serif; color: #0b1f3a; background: #f4f7fa; }
+      body { margin: 0; min-height: 100vh; }
+      a, button { font: inherit; }
+      .app { min-height: 100vh; display: grid; grid-template-columns: 234px minmax(0, 1fr); }
+      aside { background: #fff; border-right: 1px solid #d7e0e8; padding: 16px 12px; }
+      .logo-link { display: block; width: 150px; height: 40px; margin: 0 8px 28px; }
+      .logo { display: block; width: 150px; height: 40px; object-fit: contain; object-position: left center; }
+      .nav { display: grid; gap: 5px; }
+      .nav a { color: #0b1f3a; text-decoration: none; padding: 11px 14px; border-radius: 8px; font-weight: 600; }
+      .nav a.active, .nav a:hover { background: #e0e8f0; }
+      .nav hr { width: calc(100% - 8px); margin: 12px 4px; border: 0; border-top: 1px solid #aeb8c2; }
+      button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #216bff; outline-offset: 2px; }
+      .main { min-width: 0; }
+      header { position: sticky; z-index: 5; top: 0; height: 64px; background: #fff; border-bottom: 1px solid #dee5ee; display: flex; align-items: center; gap: 24px; padding: 0 20px; }
+      .course-select { display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(561px,65%); min-width:0; height:40px; overflow:hidden; padding:0 12px; border:1px solid #8b99aa; border-radius:8px; background:#fff; color:#0b1f3a; font-size:14px; font-weight:400; text-align:left; cursor:pointer; }
+      .course-select span:first-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+      .course-chevron { flex:none; font-size:14px; }
+      .head-spacer { flex: 1; }
+      .icon-button { position: relative; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 7px; background: transparent; color: #006f8a; font-size: 19px; cursor: pointer; }
+      .icon-button svg { width:20px; height:20px; }
+      .icon-button:hover { background: #e8f0f5; }
+      .count { position: absolute; top: 0; right: 0; min-width: 16px; height: 16px; display: grid; place-items: center; padding: 0 4px; border-radius: 10px; background: #2551c9; color: #fff; font-size: 10px; font-weight: 700; }
+      .profile { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #e9eef4; display: grid; place-items: center; font-weight: 700; }
+      .notifications { position: absolute; top: 55px; right: 72px; width: 310px; padding: 14px; background: #fff; border: 1px solid #c9d4df; border-radius: 9px; box-shadow: 0 8px 24px #0b1f3a24; }
+      .notifications[hidden] { display: none; }
+      .notification-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; font-size: 13px; }
+      .notification-title button { border: 0; background: none; color: #53677d; cursor: pointer; }
+      .notification-card { display: block; width: 100%; padding: 10px 0; border: 0; border-top: 1px solid #e1e7ed; background: #fff; text-align: left; color: #243b53; cursor: pointer; }
+      .notification-card strong { display: block; margin-bottom: 5px; color: #0b1f3a; font-size: 12px; }
+      .notification-card span { font-size: 11px; line-height: 1.45; }
+      .notification-card:hover strong { color: #006f8a; }
+      main { padding: 24px 28px 44px; max-width: 1440px; margin: 0 auto; }
+      .page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+      h1 { margin: 0; font-size: 24px; }
+      .page-actions { display: flex; gap: 10px; }
+      .secondary, .primary { min-height: 40px; padding: 0 15px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+      .secondary { border: 1px solid #d5e0e9; background: #fff; color: #0b1f3a; }
+      .primary { border: 1px solid #0b1f3a; background: #0b1f3a; color: #fff; }
+      .path-summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; color: #53677d; font-size: 12px; }
+      .path-summary strong { color: #0b1f3a; }
+      .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid #dee5ee; border-bottom: 1px solid #dee5ee; background: #fff; }
+      .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+      .tool { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 9px; border: 1px solid #c5cedb; border-radius: 7px; background: #fff; color: #0b1f3a; font-size: 11px; cursor: pointer; }
+      .tool.selected { border-color: #56667a; background: #56667a; color: #fff; }
+      .tool input { accent-color: #2a39bb; }
+      .activity-list { display: grid; gap: 7px; margin-top: 10px; }
+      .folder { overflow: hidden; border: 1px solid #d5e0e9; border-radius: 7px; background: #fff; }
+      .folder summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; list-style-position: inside; color: #0b1f3a; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .folder summary small { color: #53677d; font-size: 11px; font-weight: 400; white-space: nowrap; }
+      .folder-content { border-top: 1px solid #dfe6ec; }
+      .group-note { padding: 9px 12px; color: #53677d; font-size: 11px; }
+      .update-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin: 0 0 14px; }
+      .update-heading h2 { margin: 0 0 4px; font-size: 18px; }
+      .update-heading p { margin: 0; color: #53677d; font-size: 12px; }
+      .back-link { color: #006f8a; text-decoration: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
+      .update-list { display: grid; gap: 6px; }
+      .update-row { display: grid; grid-template-columns: 22px minmax(0,1fr) minmax(130px,auto) auto; align-items: center; gap: 12px; min-height: 50px; padding: 8px 12px; border: 1px solid #d5e0e9; border-radius: 6px; background: #fff; }
+      .update-row:nth-child(even) { background: #fbfcfd; }
+      .update-row input { accent-color: #2a39bb; }
+      .activity-name { color: #203a56; font-size: 12px; font-weight: 600; }
+      .activity-section { margin-top: 3px; color: #61778d; font-size: 10px; }
+      .reason { color: #53677d; font-size: 11px; }
+      .status { display: inline-block; padding: 4px 8px; border-radius: 12px; background: #fff1d7; color: #956000; font-size: 10px; font-weight: 700; white-space: nowrap; }
+      .list-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid #d5e0e9; border-radius: 6px; background: #fff; color: #53677d; font-size: 11px; }
+      .list-foot strong { color: #0b1f3a; }
+      .hidden-count { display: none; }
+      .show-hidden .hidden-count { display: inline; }
+      @media(max-width:900px) { .app { grid-template-columns: 68px minmax(0,1fr); } aside { padding:12px 7px; }.logo-link {width:44px;height:40px;margin:4px 5px 20px;}.logo {width:44px;object-fit:cover;object-position:left;}.nav a {font-size:0;padding:11px 6px;text-align:center;}.nav a::first-letter {font-size:15px;} main {padding:20px 16px 32px;} }
+      @media(max-width:620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.page-head,.path-summary,.update-heading {align-items:flex-start;flex-direction:column;}.page-actions {width:100%;}.page-actions button {flex:1;}.update-row {grid-template-columns:20px minmax(0,1fr) auto;}.reason {grid-column:2 / -1;}.list-foot {align-items:flex-start;flex-direction:column;} }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside aria-label="MindTap navigation">
+        <a class="logo-link" href="/select-title.html" aria-label="Restart migration at Select Title"><img class="logo" src="/cengage-mindtap-logo-2026.svg" alt="Cengage MindTap" /></a>
+        <nav class="nav">
+          <a href="/dashboard">◫ &nbsp;Dashboard</a>
+          <a href="/learning-path/" class="active" aria-current="page">▤ &nbsp;Learning Path</a>
+          <a href="/course-settings">⚙ &nbsp;Course Settings</a>
+          <a href="/gradebook">▥ &nbsp;Gradebook</a>
+          <hr />
+          <a href="/more-tools">▦ &nbsp;More Tools</a>
+          <a href="/support">? &nbsp;Support</a>
+        </nav>
+      </aside>
+      <div class="main">
+        <header>
+          <a id="back" href="/migration-overview.html" hidden aria-hidden="true">Back</a>
+          <button class="course-select" type="button" aria-label="Current course: CompTIA Linux+ and LPIC-1 Guide to Linux Certification"><span>COMPTIA LINUX+ AND LPIC-1 GUIDE TO LINUX CERTIFICATION</span><span class="course-chevron" aria-hidden="true">⌄</span></button>
+          <div class="head-spacer"></div>
+          <button class="icon-button" id="notifications-toggle" type="button" aria-label="Open notifications" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count">2</span></button>
+          <button class="icon-button" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <div class="profile" aria-label="Kendall Heine">KH</div>
+          <section class="notifications" id="notifications" aria-label="Notifications" hidden>
+            <div class="notification-title"><strong>Notifications (2)</strong><button type="button" id="close-notifications" aria-label="Close notifications">×</button></div>
+            <button class="notification-card" type="button" data-destination="overview"><strong>New MAST edition available</strong><span>CompTIA Linux+ and LPIC-1 includes updated content and the MAST assignment delivery system.</span></button>
+            <button class="notification-card" type="button" data-destination="overview"><strong>Summer 2026 edition expires July 31</strong><span>The older edition will no longer be available after July 31, 2026. Move to the latest edition.</span></button>
+          </section>
+        </header>
+        <main id="page-content"></main>
+      </div>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const query = location.search;
+      const destination = (path, extra = {}) => {
+        const url = new URL(path, location.origin);
+        url.search = query;
+        Object.entries(extra).forEach(([key, value]) => url.searchParams.set(key, value));
+        return url.href;
+      };
+      document.getElementById("back").href = destination("/migration-overview.html");
+      const resetParams = new URLSearchParams(location.search);
+      ["titleStepComplete", "titleEdition", "needsUpdate", "activity", "section", "reviewType", "suggestions", "course"].forEach((key) => resetParams.delete(key));
+      const resetUrl = new URL("/select-title.html", location.origin);
+      resetUrl.search = resetParams.toString();
+      document.querySelector(".logo-link").href = resetUrl.href;
+      document.querySelectorAll(".nav a").forEach((link) => {
+        const url = new URL(link.href);
+        if (url.origin === location.origin) url.search = query;
+        link.href = url.href;
+      });
+      const notes = document.getElementById("notifications");
+      const noteToggle = document.getElementById("notifications-toggle");
+      const toggleNotes = (open) => { notes.hidden = !open; noteToggle.setAttribute("aria-expanded", String(open)); };
+      noteToggle.addEventListener("click", () => toggleNotes(notes.hidden));
+      document.getElementById("close-notifications").addEventListener("click", () => toggleNotes(false));
+      document.querySelectorAll(".notification-card").forEach((card) => card.addEventListener("click", () => { location.href = destination("/migration-overview.html"); }));
+
+      const updateActivities = [
+        ["Chapter 1: Level Up - Introduction to Linux", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 3: Level Up - Managing Files and Directories", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 4: Level Up - Exploring Linux Filesystems", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 5: Level Up - Linux Filesystem Management", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 6: Level Up - Linux Server Deployment", "Level Up · XK0-006 Certification Exam"],
+        ["Quiz: Chapter 01 Introduction to Linux", "Chapter 01 · Introduction to Linux"],
+        ["Simulation 1-1: Overview of Linux", "Chapter 01 · Introduction to Linux"],
+        ["Chapter 7: Level Up - Working with the Shell", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 8: Level Up - System Initialization, X Windows, and Localization", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 2-1: Install Fedora Workstation Linux on a VM", "Chapter 02 · Linux Installation and Usage"],
+        ["Virtual Lab 2-1, Guided: Display Manpage Information by Using Sections", "Chapter 02 · Linux Installation and Usage"],
+        ["Quiz: Chapter 02 Linux Installation and Usage", "Chapter 02 · Linux Installation and Usage"],
+        ["Chapter 9: Level Up - Managing Linux Processes", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 10: Level Up - Common Administrative Tasks", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 3-1: Navigate the Linux Filesystem", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Virtual Lab 3-1, Guided: Search for Files by Using Wildcards", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Virtual Lab 3-2, Guided: Vim Fundamentals in Linux", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Virtual Lab 3-3, Guided: Edit Text Files in Linux", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Quiz: Chapter 03 Exploring Linux Filesystems", "Chapter 03 · Exploring Linux Filesystems"],
+        ["Chapter 11: Level Up - Compression, System Backup, and Software Installation", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 12: Level Up - Network Configuration", "Level Up · XK0-006 Certification Exam"],
+        ["Chapter 13: Level Up - Configuring Network Services and Cloud Technologies", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 4-1: Create and Examine Directories", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-1, Advanced: Can You Manage Directories and Files in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-2, Guided: Configure Links in Linux", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-3, Advanced: Can You Use Find and Locate to Search for Files in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-4, Guided: Configure Standard Permissions in Linux", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-5, Advanced: Can You Configure ACL Permissions in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Virtual Lab 4-6, Expert: Can You Configure Advanced Permissions in Linux?", "Chapter 04 · Linux Filesystem Management"],
+        ["Quiz: Chapter 04 Linux Filesystem Management", "Chapter 04 · Linux Filesystem Management"],
+        ["Chapter 14: Level Up - Security, Troubleshooting, and Performance", "Level Up · XK0-006 Certification Exam"],
+        ["Appendix B: Level Up - Finding Linux Resources on the Internet", "Level Up · XK0-006 Certification Exam"],
+        ["Simulation 5-1: Create Device Files", "Chapter 05 · Linux Filesystem Administration"],
+        ["Virtual Lab 5-1, Guided: Sort Files", "Chapter 05 · Linux Filesystem Administration"],
+        ["Virtual Lab 5-2, Guided: Manage Storage in Linux", "Chapter 05 · Linux Filesystem Administration"],
+      ];
+      const sections = [
+        ["Course Orientation", 4], ["Level Up to CompTIA Linux+ XK0-006 Certification Exam", 14],
+        ["Chapter 01: Introduction to Linux", 7], ["Chapter 02: Linux Installation and Usage", 12],
+        ["Chapter 03: Exploring Linux Filesystems", 11], ["Chapter 04: Linux Filesystem Management", 13],
+        ["Chapter 05: Linux Filesystem Administration", 9], ["Chapter 06: Linux Server Deployment", 11],
+        ["Chapter 07: Working with the Shell", 13], ["Chapter 09: Managing Linux Processes", 10],
+        ["Chapter 10: Common Administrative Tasks", 11], ["Chapter 11: Compression, System Backup, and Software Installation", 11],
+        ["Chapter 12: Network Configuration", 13], ["Chapter 13: Configuring Network Services and Cloud Technologies", 11],
+        ["Chapter 14: Security, Troubleshooting, and Performance", 13], ["Additional Virtual Labs", 11],
+      ];
+      const content = document.getElementById("page-content");
+      const filtered = false;
+      if (!filtered) toggleNotes(true);
+      const pageHead = document.createElement("div");
+      pageHead.className = "page-head";
+      pageHead.innerHTML = `<h1>Learning Path</h1><div class="page-actions"><button class="secondary" type="button">Add to Learning Path</button><button class="primary" type="button">Create New Activity</button></div>`;
+      content.append(pageHead);
+      if (filtered) {
+        const allPathUrl = new URL(destination("/migration-learning-path.html"));
+        allPathUrl.searchParams.delete("needsUpdate");
+        content.insertAdjacentHTML("beforeend", `<div class="update-heading"><div><h2>35 activities need updates</h2><p>Review these activities as part of the move to the latest MAST content. Existing course settings carry over for matched activities.</p></div><a class="back-link" href="${allPathUrl.href}">Show all 174 activities</a></div>`);
+        const list = document.createElement("div");
+        list.className = "update-list";
+        list.setAttribute("aria-label", "35 activities that need updates");
+        updateActivities.forEach(([name, section], index) => {
+          const row = document.createElement("div");
+          row.className = "update-row";
+          row.innerHTML = `<input type="checkbox" aria-label="Select ${name}" /><div><div class="activity-name">${name}</div><div class="activity-section">${section}</div></div><span class="reason">Review updated content</span><span class="status">Needs update</span>`;
+          list.append(row);
+        });
+        content.append(list);
+        const footer = document.createElement("div");
+        footer.className = "list-foot";
+        footer.innerHTML = `<span><strong>35 of 174 activities</strong> need review or update.</span><span>Matched activities retain their legacy due dates and point values.</span>`;
+        content.append(footer);
+      } else {
+        content.insertAdjacentHTML("beforeend", `<div class="path-summary"><span><strong>CompTIA Linux+ and LPIC-1 Guide to Linux Certification</strong></span><span>174 activities <span class="hidden-count">· including hidden items</span></span></div><div class="toolbar"><div class="tool-group"><label class="tool"><input type="checkbox" aria-label="Select all activities" /> Select all</label><button class="tool" id="expand-all" type="button">⌄ &nbsp;Expand All</button><button class="tool" id="show-hidden" type="button">◉ &nbsp;Show hidden</button><button class="tool" type="button">☷ &nbsp;Filters</button></div><div class="tool-group"><button class="tool selected" type="button">☷ &nbsp;List View</button><button class="tool" type="button">▣ &nbsp;Week View</button></div></div>`);
+        const list = document.createElement("div");
+        list.className = "activity-list";
+        list.setAttribute("aria-label", "174 activities grouped by section");
+        sections.forEach(([name, count]) => {
+          const folder = document.createElement("details");
+          folder.className = "folder";
+          folder.innerHTML = `<summary>${name}<small>${count} activities</small></summary><div class="folder-content"><div class="group-note">${count} activities in this Learning Path section.</div></div>`;
+          list.append(folder);
+        });
+        content.append(list);
+        document.getElementById("expand-all").addEventListener("click", (event) => {
+          const open = [...list.querySelectorAll("details")].some((section) => !section.open);
+          list.querySelectorAll("details").forEach((section) => section.open = open);
+          event.currentTarget.innerHTML = open ? "⌃ &nbsp;Collapse All" : "⌄ &nbsp;Expand All";
+        });
+        document.getElementById("show-hidden").addEventListener("click", (event) => {
+          const shown = document.body.classList.toggle("show-hidden");
+          event.currentTarget.classList.toggle("selected", shown);
+        });
+      }
+    </script>
+  </body>
+</html>
