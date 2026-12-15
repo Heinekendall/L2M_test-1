@@ -6,20 +6,26 @@
     <title>Learning Path · MindTap</title>
     <style>
       * { box-sizing: border-box; }
-      :root { font-family: Arial, Helvetica, sans-serif; color: #0b1f3a; background: #f4f7fa; }
+      :root { font-family: Arial, Helvetica, sans-serif; color: #0b1f3a; background: #f6f9fd; }
       body { margin: 0; min-height: 100vh; }
       a, button { font: inherit; }
-      .app { min-height: 100vh; display: grid; grid-template-columns: 234px minmax(0, 1fr); }
-      aside { background: #fff; border-right: 1px solid #d7e0e8; padding: 16px 12px; }
-      .logo-link { display: block; width: 150px; height: 40px; margin: 0 8px 28px; }
-      .logo { display: block; width: 150px; height: 40px; object-fit: contain; object-position: left center; }
-      .nav { display: grid; gap: 5px; }
-      .nav a { color: #0b1f3a; text-decoration: none; padding: 11px 14px; border-radius: 8px; font-weight: 600; }
-      .nav a.active, .nav a:hover { background: #e0e8f0; }
-      .nav hr { width: calc(100% - 8px); margin: 12px 4px; border: 0; border-top: 1px solid #aeb8c2; }
+      .app { min-height: 100vh; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+      aside { background: #fff; border-right: 1px solid #dee5ee; padding: 16px 8px; }
+      .logo-link { display: block; width: 197px; height: 40px; margin: 0 auto 16px; }
+      .logo { display: block; width: 123px; height: 40px; object-fit: contain; object-position: left center; }
+      .nav { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+      .nav a { display: flex; align-items: center; gap: 8px; width: 208px; min-height: 40px; margin: 0 auto; padding: 8px 12px; border-radius: 8px; color: #0b1f3a; font-size: 14px; font-weight: 500; line-height: 24px; text-decoration: none; }
+      .nav a.active, .nav a:hover { background: #dee5ee; }
+      .nav a.active { font-weight: 600; }
+      .nav-icon { display: block; flex: none; width: 20px; height: 20px; }
+      .nav-label { white-space: nowrap; }
+      .nav hr { width: calc(100% - 16px); height: 16px; margin: 0 auto; border: 0; border-top: 1px solid #dee5ee; }
       button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #216bff; outline-offset: 2px; }
       .main { min-width: 0; }
       header { position: sticky; z-index: 5; top: 0; height: 64px; background: #fff; border-bottom: 1px solid #dee5ee; display: flex; align-items: center; gap: 24px; padding: 0 20px; }
+      .sidebar-collapse { position: absolute; z-index: 2; top: 20px; left: -13px; display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 1px solid #c5cedb; border-radius: 8px; background: #fff; color: #0b1f3a; line-height: 1; cursor: pointer; }
+      .sidebar-collapse img { display: block; width: 20px; height: 20px; transition: transform 120ms ease; }
+      .nav-collapsed .sidebar-collapse img { transform: scaleX(-1); }
       .course-select { display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(561px,65%); min-width:0; height:40px; overflow:hidden; padding:0 12px; border:1px solid #8b99aa; border-radius:8px; background:#fff; color:#0b1f3a; font-size:14px; font-weight:400; text-align:left; cursor:pointer; }
       .course-select span:first-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
       .course-chevron { flex:none; font-size:14px; }
@@ -29,7 +35,7 @@
       .icon-button:hover { background: #e8f0f5; }
       .count { position: absolute; top: 0; right: 0; min-width: 16px; height: 16px; display: grid; place-items: center; padding: 0 4px; border-radius: 10px; background: #2551c9; color: #fff; font-size: 10px; font-weight: 700; }
       .profile { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #e9eef4; display: grid; place-items: center; font-weight: 700; }
-      .notifications { position: absolute; top: 55px; right: 72px; width: 310px; padding: 14px; background: #fff; border: 1px solid #c9d4df; border-radius: 9px; box-shadow: 0 8px 24px #0b1f3a24; }
+      .notifications { position: absolute; top: 55px; right: 72px; width: 320px; padding: 14px; background: #fff; border: 1px solid #c9d4df; border-radius: 9px; box-shadow: 0 8px 24px #0b1f3a24; }
       .notifications[hidden] { display: none; }
       .notification-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; font-size: 13px; }
       .notification-title button { border: 0; background: none; color: #53677d; cursor: pointer; }
@@ -37,8 +43,15 @@
       .notification-card strong { display: block; margin-bottom: 5px; color: #0b1f3a; font-size: 12px; }
       .notification-card span { font-size: 11px; line-height: 1.45; }
       .notification-card:hover strong { color: #006f8a; }
-      main { padding: 24px 28px 44px; max-width: 1440px; margin: 0 auto; }
-      .page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+      .nav-collapsed { grid-template-columns: 68px minmax(0, 1fr); }
+      .nav-collapsed aside { padding: 12px 7px; }
+      .nav-collapsed .logo-link { width: 44px; height: 40px; margin: 4px auto 20px; }
+      .nav-collapsed .logo { width: 44px; object-fit: cover; object-position: left; }
+      .nav-collapsed .nav a { width: 44px; padding: 10px; justify-content: center; }
+      .nav-collapsed .nav-label { display: none; }
+      .nav-collapsed .nav hr { width: 44px; }
+      main { padding: 24px 24px 44px; max-width: 1440px; margin: 0 auto; }
+      .page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px; }
       h1 { margin: 0; font-size: 24px; }
       .page-actions { display: flex; gap: 10px; }
       .secondary, .primary { min-height: 40px; padding: 0 15px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -46,17 +59,40 @@
       .primary { border: 1px solid #0b1f3a; background: #0b1f3a; color: #fff; }
       .path-summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; color: #53677d; font-size: 12px; }
       .path-summary strong { color: #0b1f3a; }
-      .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid #dee5ee; border-bottom: 1px solid #dee5ee; background: #fff; }
-      .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-      .tool { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 9px; border: 1px solid #c5cedb; border-radius: 7px; background: #fff; color: #0b1f3a; font-size: 11px; cursor: pointer; }
+      .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 24px; border-top: 1px solid #dee5ee; border-bottom: 1px solid #dee5ee; background: #fff; }
+      .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .tool { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 8px; border: 1px solid #c5cedb; border-radius: 8px; background: #fff; color: #0b1f3a; font-size: 12px; letter-spacing: .32px; cursor: pointer; }
       .tool.selected { border-color: #56667a; background: #56667a; color: #fff; }
       .tool input { accent-color: #2a39bb; }
-      .activity-list { display: grid; gap: 7px; margin-top: 10px; }
-      .folder { overflow: hidden; border: 1px solid #d5e0e9; border-radius: 7px; background: #fff; }
-      .folder summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; list-style-position: inside; color: #0b1f3a; font-size: 12px; font-weight: 700; cursor: pointer; }
-      .folder summary small { color: #53677d; font-size: 11px; font-weight: 400; white-space: nowrap; }
-      .folder-content { border-top: 1px solid #dfe6ec; }
-      .group-note { padding: 9px 12px; color: #53677d; font-size: 11px; }
+      .select-all-tool { display: inline-grid; width: 24px; height: 24px; place-items: center; cursor: pointer; }
+      .select-all-tool input { width: 18px; height: 18px; margin: 0; accent-color: #2638bf; }
+      .activity-list { display: grid; gap: 0; margin-top: 0; background: #fff; }
+      .folder { min-width: 0; overflow: hidden; border: 0; border-bottom: 1px solid #dee5ee; border-radius: 0; background: #fff; }
+      .folder summary { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 8px 24px; list-style: none; color: #0b1f3a; background: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+      .folder summary:hover { background: #f7f9fc; }
+      .folder summary::-webkit-details-marker, .subfolder summary::-webkit-details-marker { display: none; }
+      .folder summary small, .subfolder summary small { margin-left: auto; color: #3d4a60; font-size: 12px; font-weight: 400; letter-spacing: .32px; white-space: nowrap; }
+      .folder-select { flex: none; width: 24px; height: 24px; margin: 0 0 0 -4px; accent-color: #2638bf; cursor: pointer; }
+      .disclosure { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; color: #46576a; font-size: 20px; line-height: 1; transition: transform 120ms ease; }
+      details[open] > summary .disclosure { transform: rotate(90deg); }
+      .folder-title { flex: 1; min-width: 0; }
+      .more-indicator { display: inline-grid; flex: none; width: 28px; height: 28px; place-items: center; color: #33475b; font-size: 18px; font-weight: 400; }
+      .folder-content { border-top: 1px solid #dfe6ec; background: #fff; }
+      .subfolder-list { display: grid; gap: 4px; padding: 8px 12px 8px 44px; background: #fff; }
+      .subfolder { min-width: 0; background: #fff; }
+      .subfolder summary { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 4px; list-style: none; color: #0b1f3a; background: #fff; cursor: pointer; }
+      .subfolder summary:hover { background: #f7f9fc; }
+      .subfolder-select { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #2638bf; cursor: pointer; }
+      .subfolder .disclosure { width: 24px; height: 24px; font-size: 18px; }
+      .subfolder[open] > summary .disclosure { transform: rotate(180deg); }
+      .subfolder-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; line-height: 16px; }
+      .subfolder-activities { display: grid; gap: 4px; padding: 2px 0 8px 32px; }
+      .activity-rows { display: grid; }
+      .activity-item { display: grid; grid-template-columns: 20px minmax(0,1fr) 28px; align-items: center; gap: 12px; min-height: 42px; padding: 5px 10px; border: 1px solid #dee5ee; border-radius: 4px; background: #fff; }
+      .activity-item input { width: 16px; height: 16px; margin: 0; accent-color: #2638bf; }
+      .activity-name { color: #203a56; font-size: 13px; font-weight: 500; }
+      .activity-menu { width: 28px; height: 30px; border: 0; border-radius: 5px; background: transparent; color: #33475b; font-size: 19px; cursor: pointer; }
+      .activity-menu:hover { background: #eef3f7; }
       .update-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin: 0 0 14px; }
       .update-heading h2 { margin: 0 0 4px; font-size: 18px; }
       .update-heading p { margin: 0; color: #53677d; font-size: 12px; }
@@ -73,27 +109,28 @@
       .list-foot strong { color: #0b1f3a; }
       .hidden-count { display: none; }
       .show-hidden .hidden-count { display: inline; }
-      @media(max-width:900px) { .app { grid-template-columns: 68px minmax(0,1fr); } aside { padding:12px 7px; }.logo-link {width:44px;height:40px;margin:4px 5px 20px;}.logo {width:44px;object-fit:cover;object-position:left;}.nav a {font-size:0;padding:11px 6px;text-align:center;}.nav a::first-letter {font-size:15px;} main {padding:20px 16px 32px;} }
-      @media(max-width:620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.page-head,.path-summary,.update-heading {align-items:flex-start;flex-direction:column;}.page-actions {width:100%;}.page-actions button {flex:1;}.update-row {grid-template-columns:20px minmax(0,1fr) auto;}.reason {grid-column:2 / -1;}.list-foot {align-items:flex-start;flex-direction:column;} }
+      @media(max-width:900px) { .app { grid-template-columns: 68px minmax(0,1fr); } aside { padding:12px 7px; }.logo-link {width:44px;height:40px;margin:4px auto 20px;}.logo {width:44px;object-fit:cover;object-position:left;}.nav a {width:44px;padding:10px;justify-content:center;}.nav-label {display:none;} .nav hr {width:44px;} main {padding:20px 16px 32px;} }
+      @media(max-width:620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.page-head,.path-summary,.update-heading {align-items:flex-start;flex-direction:column;}.page-actions {width:100%;}.page-actions button {flex:1;}.toolbar {padding-inline:12px;}.folder summary {padding-inline:12px;}.update-row {grid-template-columns:20px minmax(0,1fr) auto;}.reason {grid-column:2 / -1;}.list-foot {align-items:flex-start;flex-direction:column;} }
     </style>
   </head>
   <body>
     <div class="app">
       <aside aria-label="MindTap navigation">
-        <a class="logo-link" href="/select-title.html" aria-label="Restart migration at Select Title"><img class="logo" src="/cengage-mindtap-logo-2026.svg" alt="Cengage MindTap" /></a>
-        <nav class="nav">
-          <a href="/dashboard">◫ &nbsp;Dashboard</a>
-          <a href="/learning-path/" class="active" aria-current="page">▤ &nbsp;Learning Path</a>
-          <a href="/course-settings">⚙ &nbsp;Course Settings</a>
-          <a href="/gradebook">▥ &nbsp;Gradebook</a>
+        <a class="logo-link" href="select-title.html" aria-label="Restart migration at Select Title"><img class="logo" src="cengage-mindtap-logo-2026.svg" alt="Cengage MindTap" /></a>
+        <nav class="nav" aria-label="Course navigation">
+          <a href="migration-learning-path.html"><img class="nav-icon" src="assets/nav-dashboard.svg" alt="" /><span class="nav-label">Dashboard</span></a>
+          <a href="migration-learning-path.html" class="active" aria-current="page"><img class="nav-icon" src="assets/nav-learning-path.svg" alt="" /><span class="nav-label">Learning Path</span></a>
+          <a href="migration-learning-path.html"><img class="nav-icon" src="assets/nav-course-settings.svg" alt="" /><span class="nav-label">Course Settings</span></a>
+          <a href="migration-learning-path.html"><img class="nav-icon" src="assets/nav-gradebook.svg" alt="" /><span class="nav-label">Gradebook</span></a>
           <hr />
-          <a href="/more-tools">▦ &nbsp;More Tools</a>
-          <a href="/support">? &nbsp;Support</a>
+          <a href="migration-learning-path.html"><img class="nav-icon" src="assets/nav-more-tools.svg" alt="" /><span class="nav-label">More Tools</span></a>
+          <a href="migration-learning-path.html"><img class="nav-icon" src="assets/nav-support.svg" alt="" /><span class="nav-label">Support</span></a>
         </nav>
       </aside>
       <div class="main">
         <header>
-          <a id="back" href="/migration-overview.html" hidden aria-hidden="true">Back</a>
+          <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Collapse navigation" aria-expanded="true"><img src="assets/nav-collapse.svg" alt="" /></button>
+          <a id="back" href="migration-overview.html" hidden aria-hidden="true">Back</a>
           <button class="course-select" type="button" aria-label="Current course: CompTIA Linux+ and LPIC-1 Guide to Linux Certification"><span>COMPTIA LINUX+ AND LPIC-1 GUIDE TO LINUX CERTIFICATION</span><span class="course-chevron" aria-hidden="true">⌄</span></button>
           <div class="head-spacer"></div>
           <button class="icon-button" id="notifications-toggle" type="button" aria-label="Open notifications" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count">2</span></button>
@@ -101,7 +138,7 @@
           <div class="profile" aria-label="Kendall Heine">KH</div>
           <section class="notifications" id="notifications" aria-label="Notifications" hidden>
             <div class="notification-title"><strong>Notifications (2)</strong><button type="button" id="close-notifications" aria-label="Close notifications">×</button></div>
-            <button class="notification-card" type="button" data-destination="overview"><strong>New MAST edition available</strong><span>CompTIA Linux+ and LPIC-1 includes updated content and the MAST assignment delivery system.</span></button>
+            <button class="notification-card" type="button" data-destination="overview"><strong>The latest MindTap changes to review</strong><span>CompTIA Linux+ and LPIC-1 includes updated course content and an updated assignment delivery system.</span></button>
             <button class="notification-card" type="button" data-destination="overview"><strong>Summer 2026 edition expires July 31</strong><span>The older edition will no longer be available after July 31, 2026. Move to the latest edition.</span></button>
           </section>
         </header>
@@ -112,20 +149,20 @@
       const params = new URLSearchParams(location.search);
       const query = location.search;
       const destination = (path, extra = {}) => {
-        const url = new URL(path, location.origin);
+        const url = new URL(path.replace(/^\/+/, ""), document.baseURI);
         url.search = query;
         Object.entries(extra).forEach(([key, value]) => url.searchParams.set(key, value));
         return url.href;
       };
-      document.getElementById("back").href = destination("/migration-overview.html");
+      document.getElementById("back").href = destination("migration-overview.html");
       const resetParams = new URLSearchParams(location.search);
       ["titleStepComplete", "titleEdition", "needsUpdate", "activity", "section", "reviewType", "suggestions", "course"].forEach((key) => resetParams.delete(key));
-      const resetUrl = new URL("/select-title.html", location.origin);
+      const resetUrl = new URL("select-title.html", document.baseURI);
       resetUrl.search = resetParams.toString();
       document.querySelector(".logo-link").href = resetUrl.href;
       document.querySelectorAll(".nav a").forEach((link) => {
-        const url = new URL(link.href);
-        if (url.origin === location.origin) url.search = query;
+        const url = new URL(link.getAttribute("href"), document.baseURI);
+        if (url.protocol === location.protocol) url.search = query;
         link.href = url.href;
       });
       const notes = document.getElementById("notifications");
@@ -133,7 +170,13 @@
       const toggleNotes = (open) => { notes.hidden = !open; noteToggle.setAttribute("aria-expanded", String(open)); };
       noteToggle.addEventListener("click", () => toggleNotes(notes.hidden));
       document.getElementById("close-notifications").addEventListener("click", () => toggleNotes(false));
-      document.querySelectorAll(".notification-card").forEach((card) => card.addEventListener("click", () => { location.href = destination("/migration-overview.html"); }));
+      document.querySelectorAll(".notification-card").forEach((card) => card.addEventListener("click", () => { location.href = destination("migration-overview.html"); }));
+      const navToggle = document.getElementById("sidebar-collapse");
+      navToggle.addEventListener("click", () => {
+        const collapsed = document.querySelector(".app").classList.toggle("nav-collapsed");
+        navToggle.setAttribute("aria-expanded", String(!collapsed));
+        navToggle.setAttribute("aria-label", collapsed ? "Expand navigation" : "Collapse navigation");
+      });
 
       const updateActivities = [
         ["Chapter 1: Level Up - Introduction to Linux", "Level Up · XK0-006 Certification Exam"],
@@ -182,6 +225,7 @@
         ["Chapter 12: Network Configuration", 13], ["Chapter 13: Configuring Network Services and Cloud Technologies", 11],
         ["Chapter 14: Security, Troubleshooting, and Performance", 13], ["Additional Virtual Labs", 11],
       ];
+      const activitiesBySection = {"Course Orientation":["Read: Welcome to Your Course","Read: Hardware and Software Requirements","Read: Virtual Labs User Guide and FAQ","Knowledge Check: Virtual Lab Prerequisite"],"Level Up to CompTIA Linux+ XK0-006 Certification Exam":["Chapter 1: Level Up - Introduction to Linux","Chapter 3: Level Up - Managing Files and Directories","Chapter 4: Level Up - Exploring Linux Filesystems","Chapter 5: Level Up - Linux Filesystem Management","Chapter 6: Level Up - Linux Server Deployment","Chapter 7: Level Up - Working with the Shell","Chapter 8: Level Up - System Initialization, X Windows, and Localization","Chapter 9: Level Up - Managing Linux Processes","Chapter 10: Level Up - Common Administrative Tasks","Chapter 11: Level Up - Compression, System Backup, and Software Installation","Chapter 12: Level Up - Network Configuration","Chapter 13: Level Up - Configuring Network Services and Cloud Technologies","Chapter 14: Level Up - Security, Troubleshooting, and Performance","Appendix B: Level Up - Finding Linux Resources on the Internet"],"Chapter 01: Introduction to Linux":["Read: Chapter 01 Introduction to Linux","Linux for Life: Chapter 01 Linux Industry Jobs","Reflection: Chapter 01 Impact of Open Source","PowerPoints: Chapter 01 Introduction to Linux","Flashcards: Chapter 01 Introduction to Linux","Simulation 1-1: Overview of Linux","Quiz: Chapter 01 Introduction to Linux"],"Chapter 02: Linux Installation and Usage":["Read: Chapter 02 Linux Installation and Usage","Linux for Life: Chapter 02 Software Freedom","Reflection: Chapter 02 Linux and UNIX in Popular Culture","Chapter 04 Concept Check 5: Matching/Identification: Key Terms Review","PowerPoints: Chapter 02 Linux Installation and Usage","Flashcards: Chapter 02 Linux Installation and Usage","Simulation 2-1: Install Fedora Workstation Linux on a VM","Virtual Lab 2-1, Guided: Display Manpage Information by Using Sections","Quiz: Chapter 02 Linux Installation and Usage","Knowledge Check: Linux Installation Options","Practice: Prepare a Linux Workstation Installation","Practice: Configure Linux Desktop Settings"],"Chapter 03: Exploring Linux Filesystems":["Read: Chapter 03 Exploring Linux Filesystems","Linux for Life: Chapter 03 Kernel Features","Reflection: Chapter 03 The vi Editor","PowerPoints: Chapter 03 Exploring Linux Filesystems","Flashcards: Chapter 03 Exploring Linux Filesystems","Simulation 3-1: Navigate the Linux Filesystem","Virtual Lab 3-1, Guided: Search for Files by Using Wildcards","Virtual Lab 3-2, Guided: Vim Fundamentals in Linux","Virtual Lab 3-3, Guided: Edit Text Files in Linux","Quiz: Chapter 03 Exploring Linux Filesystems","Practice: Search and Navigate the Linux Filesystem"],"Chapter 04: Linux Filesystem Management":["Read: Chapter 04 Linux Filesystem Management","Linux for Life: Chapter 04 Using Linux Forums","Reflection: Chapter 04 Filesystem Navigation and Management","PowerPoints: Chapter 04 Linux Filesystem Management","Flashcards: Chapter 04 Linux Filesystem Management","Simulation 4-1: Create and Examine Directories","Virtual Lab 4-1, Advanced: Can You Manage Directories and Files in Linux?","Virtual Lab 4-2, Guided: Configure Links in Linux","Virtual Lab 4-3, Advanced: Can You Use Find and Locate to Search for Files in Linux?","Virtual Lab 4-4, Guided: Configure Standard Permissions in Linux","Virtual Lab 4-5, Advanced: Can You Configure ACL Permissions in Linux?","Virtual Lab 4-6, Expert: Can You Configure Advanced Permissions in Linux?","Quiz: Chapter 04 Linux Filesystem Management"],"Chapter 05: Linux Filesystem Administration":["Read: Chapter 05 Linux Filesystem Administration","Linux for Life: Chapter 05 Linux Resource Websites","Reflection: Chapter 05 Storage Device and Filesystem Configuration","PowerPoints: Chapter 05 Linux Filesystem Administration","Flashcards: Chapter 05 Linux Filesystem Administration","Simulation 5-1: Create Device Files","Virtual Lab 5-1, Guided: Sort Files","Virtual Lab 5-2, Guided: Manage Storage in Linux","Quiz: Chapter 05 Linux Filesystem Administration"],"Chapter 06: Linux Server Deployment":["Read: Chapter 06 Linux Server Deployment","Linux for Life: Chapter 06 Linux on Social Media","Reflection: Chapter 06 Server Storage Device and Filesystem Configuration","Flashcards: Chapter 06 Linux Server Deployment","PowerPoints: Chapter 06 Linux Server Deployment","Simulation 6-1: Install Ubuntu Server","Virtual Lab 6-1, Guided: Distribute Installation in Linux","Quiz: Chapter 06 Linux Server Deployment","Knowledge Check: Linux Server Deployment","Practice: Plan a Linux Server Installation","Practice: Configure Linux Server Storage"],"Chapter 07: Working with the Shell":["Chapter 07 Read It: Working with the Shell","Chapter 07 Concept Check 1: Shell Basics","Chapter 07 Concept Check 2: Command Syntax","Chapter 07 Concept Check 3: Getting Help","Chapter 07 Concept Check 4: File and Directory Commands","Chapter 07 Concept Check 5: Redirection and Pipes","Chapter 07 Concept Check 6: Shell Variables","Chapter 07 Concept Check 7: Working with Text Streams","Chapter 07 PowerPoints: Working with the Shell","Chapter 07 Flashcards: Working with the Shell","Simulation 7-1: Manage Files and Directories","Virtual Lab 7-1, Guided: Work with Shell Commands","Quiz: Chapter 07 Working with the Shell"],"Chapter 09: Managing Linux Processes":["Read: Chapter 09 Managing Linux Processes","Linux for Life: Chapter 09 Linux Process Management","Reflection: Chapter 09 Managing Processes in Linux","PowerPoints: Chapter 09 Managing Linux Processes","Flashcards: Chapter 09 Managing Linux Processes","Simulation 9-1: View Processes","Virtual Lab 9-1, Advanced: Can You Navigate and Search in a Manpage?","Virtual Lab 9-2, Advanced: Can You Manage Processes in Linux?","Virtual Lab 9-3, Advanced: Can You Create a Scheduled Linux Backup Script?","Quiz: Chapter 09 Managing Linux Processes"],"Chapter 10: Common Administrative Tasks":["Read: Chapter 10 Common Administrative Tasks","Linux for Life: Chapter 10 Extending the Useful Life of Computer Hardware with Linux","Reflection: Chapter 10 Searching for System Events","PowerPoints: Chapter 10 Common Administrative Tasks","Flashcards: Chapter 10 Common Administrative Tasks","Simulation 10-1: User Account Databases","Virtual Lab 10-1, Advanced: Can You Automate Administrative Tasks in Linux by Using Cron and Scripting?","Virtual Lab 10-2, Guided: Configure and Manage Linux Print Queues and Jobs","Virtual Lab 10-3, Guided: Create and Manage Linux Users and Groups","Virtual Lab 10-4, Advanced: Can You Configure Linux Rsyslog Forwarding?","Quiz: Chapter 10 Common Administrative Tasks"],"Chapter 11: Compression, System Backup, and Software Installation":["Read: Chapter 11 Compression, System Backup, and Software Installation","Linux for Life: Chapter 11 Technology Conference Presentations","Reflection: Chapter 11 Linux Software Installation","PowerPoints: Chapter 11 Compression, System Backup, and Software Installation","Flashcards: Chapter 11 Compression, System Backup, and Software Installation","Simulation 11-1: Configure Snap Packages","Virtual Lab 11-1, Guided: Manage Software with RPM and APT in Linux","Virtual Lab 11-2, Guided: Manage Software with YUM in Linux","Virtual Lab 11-3, Guided: Backup and Restore Files with Tar in Linux","Virtual Lab 11-4, Guided: Backup and Restore Files with CPIO in Linux","Quiz: Chapter 11 Compression, System Backup, and Software Installation"],"Chapter 12: Network Configuration":["Read: Chapter 12 Network Configuration","Linux for Life: Chapter 12 Linux Hardware Reviews","Reflection: Chapter 12 Remote Administration Methods","PowerPoints: Chapter 12 Network Configuration","Flashcards: Chapter 12 Network Configuration","Simulation 12-1: Configure IP Routing","Virtual Lab 12-1, Guided: Configure Rsync and Scp File Management in Linux","Virtual Lab 12-2, Guided: Deploy Ubuntu Linux Virtual Machines in the Microsoft Azure","Virtual Lab 12-3, Guided: Generate and Use SSH Keys for Azure Linux Virtual Machine Authentication","Virtual Lab 12-4, Guided: Configure IPv4 and IPv6 Addressing for Linux","Virtual Lab 12-5, Advanced: Can You Configure Linux IPv4 Routing?","Virtual Lab 12-6, Expert: Can You Troubleshoot Linux Network Problems?","Quiz: Chapter 12 Network Configuration"],"Chapter 13: Configuring Network Services and Cloud Technologies":["Read: Chapter 13 Configuring Network Services and Cloud Technologies","Linux for Life: Chapter 13 Open Source SaaS Alternatives","Reflection: Chapter 13 The CD Workflow","PowerPoints: Chapter 13 Configuring Network Services and Cloud Technologies","Flashcards: Chapter 13 Configuring Network Services and Cloud Technologies","Simulation 13-1: Configure Time Services","Virtual Lab 13-1, Guided: Configure an FTP Server with Linux","Virtual Lab 13-2, Expert: Can You Deploy an Apache Web Server in Linux?","Virtual Lab 13-3, Advanced: Can You Configure Linux Time Sources?","Virtual Lab 13-4, Advanced: Can You Install and Configure a Linux DNS Server?","Quiz: Chapter 13 Configuring Network Services and Cloud Technologies"],"Chapter 14: Security, Troubleshooting, and Performance":["Read: Chapter 14 Security, Troubleshooting, and Performance","Linux for Life: Chapter 14 Linux Security Procedures","Reflection: Chapter 14 Troubleshooting Performance Issues","PowerPoints: Chapter 14 Security, Troubleshooting, and Performance","Flashcards: Chapter 14 Security, Troubleshooting, and Performance","Simulation 14-1: Configuring Privilege Escalation","Virtual Lab 14-1, Guided: Obtain Root Credentials in Linux","Virtual Lab 14-2, Guided: Reset the Root Password in Linux","Virtual Lab 14-3, Advanced: Can You Document the Server in Linux?","Virtual Lab 14-4, Expert: Can You Configure Security for SSH in Linux?","Virtual Lab 14-5, Guided: Configure and Use GUI Administration Tools in Linux","Virtual Lab 14-6, Advanced: Can You Perform a Network Vulnerability Assessment by Using Nmap?","Quiz: Chapter 14 Security, Troubleshooting, and Performance"],"Additional Virtual Labs":["Guided Virtual Lab 1: Search Linux Manpages by Using the Command Line","Guided Virtual Lab 2: Configure the Display of a File","Advanced Virtual Lab 3: Can You Create Files from Parts of Other Files?","Advanced Virtual Lab 4: Can You Use the GREP and Sort Commands Together?","Expert Virtual Lab 5: Can You Extract, Label, and Organize Data?","Guided Virtual Lab 6: Configure an Alias in Linux","Guided Virtual Lab 7: Simplify Linux Administration Tasks by Using Xargs","Guided Virtual Lab 8: Perform Linux Command-Line Operations by Using File Test and Relational Operators","Guided Virtual Lab 9: Perform Linux Command-Line Operations by Using Boolean and Arithmetic Operators","Guided Virtual Lab 10: Perform Conditional Decision Making in a Linux Shell Script","Expert Virtual Lab 11: Can You Manipulate Data and Create a Shell Script in Linux?"]};
       const content = document.getElementById("page-content");
       const filtered = false;
       if (!filtered) toggleNotes(true);
@@ -190,9 +234,9 @@
       pageHead.innerHTML = `<h1>Learning Path</h1><div class="page-actions"><button class="secondary" type="button">Add to Learning Path</button><button class="primary" type="button">Create New Activity</button></div>`;
       content.append(pageHead);
       if (filtered) {
-        const allPathUrl = new URL(destination("/migration-learning-path.html"));
+        const allPathUrl = new URL(destination("migration-learning-path.html"));
         allPathUrl.searchParams.delete("needsUpdate");
-        content.insertAdjacentHTML("beforeend", `<div class="update-heading"><div><h2>35 activities need updates</h2><p>Review these activities as part of the move to the latest MAST content. Existing course settings carry over for matched activities.</p></div><a class="back-link" href="${allPathUrl.href}">Show all 174 activities</a></div>`);
+        content.insertAdjacentHTML("beforeend", `<div class="update-heading"><div><h2>35 activities need updates</h2><p>Review these activities as part of the move to the latest MindTap content. Existing course settings carry over for matched activities.</p></div><a class="back-link" href="${allPathUrl.href}">Show all 174 activities</a></div>`);
         const list = document.createElement("div");
         list.className = "update-list";
         list.setAttribute("aria-label", "35 activities that need updates");
@@ -208,21 +252,56 @@
         footer.innerHTML = `<span><strong>35 of 174 activities</strong> need review or update.</span><span>Matched activities retain their legacy due dates and point values.</span>`;
         content.append(footer);
       } else {
-        content.insertAdjacentHTML("beforeend", `<div class="path-summary"><span><strong>CompTIA Linux+ and LPIC-1 Guide to Linux Certification</strong></span><span>174 activities <span class="hidden-count">· including hidden items</span></span></div><div class="toolbar"><div class="tool-group"><label class="tool"><input type="checkbox" aria-label="Select all activities" /> Select all</label><button class="tool" id="expand-all" type="button">⌄ &nbsp;Expand All</button><button class="tool" id="show-hidden" type="button">◉ &nbsp;Show hidden</button><button class="tool" type="button">☷ &nbsp;Filters</button></div><div class="tool-group"><button class="tool selected" type="button">☷ &nbsp;List View</button><button class="tool" type="button">▣ &nbsp;Week View</button></div></div>`);
+        content.insertAdjacentHTML("beforeend", `<div class="toolbar"><div class="tool-group"><label class="select-all-tool" title="Select all activities"><input type="checkbox" aria-label="Select all activities" /></label><button class="tool" id="expand-all" type="button">⌄ &nbsp;Expand All</button><button class="tool" id="show-hidden" type="button">◉ &nbsp;Show hidden</button><button class="tool" type="button">☷ &nbsp;Filters</button></div><div class="tool-group"><button class="tool selected" type="button">☷ &nbsp;List View</button><button class="tool" type="button">▣ &nbsp;Week View</button></div></div>`);
         const list = document.createElement("div");
         list.className = "activity-list";
         list.setAttribute("aria-label", "174 activities grouped by section");
         sections.forEach(([name, count]) => {
           const folder = document.createElement("details");
           folder.className = "folder";
-          folder.innerHTML = `<summary>${name}<small>${count} activities</small></summary><div class="folder-content"><div class="group-note">${count} activities in this Learning Path section.</div></div>`;
+          const activityNames = activitiesBySection[name] || [];
+          const groups = { "Learn It": [], "Study It": [], "Apply It": [] };
+          activityNames.forEach((activity) => {
+            if (/^(Read:|Chapter\s+\d+\s+Read It:|Linux for Life:|Reflection:|Knowledge Check:|Chapter\s+\d+\s+(Concept Check|Review Questions):)/i.test(activity)) groups["Learn It"].push(activity);
+            else if (/^(Chapter\s+\d+\s+)?(Flashcards|PowerPoints|Quiz|Review):?/i.test(activity)) groups["Study It"].push(activity);
+            else groups["Apply It"].push(activity);
+          });
+          const subfolders = Object.entries(groups).filter(([, items]) => items.length).map(([groupName, items]) => {
+            const rows = items.map((activity) => `<div class="activity-item"><input type="checkbox" aria-label="Select ${activity}" /><span class="activity-name">${activity}</span><button class="activity-menu" type="button" aria-label="More options for ${activity}">⋮</button></div>`).join("");
+            return `<details class="subfolder" open><summary><input class="subfolder-select" type="checkbox" aria-label="Select all ${groupName} activities in ${name}" /><span class="disclosure" aria-hidden="true">⌄</span><span class="subfolder-name">${groupName}</span><small>${items.length} activities</small><span class="more-indicator" aria-hidden="true">⋮</span></summary><div class="subfolder-activities">${rows}</div></details>`;
+          }).join("");
+          folder.innerHTML = `<summary><input class="folder-select" type="checkbox" aria-label="Select all activities in ${name}" /><span class="disclosure" aria-hidden="true">›</span><span class="folder-title">${name}</span><small>${activityNames.length} activities</small><span class="more-indicator" aria-hidden="true">⋮</span></summary><div class="folder-content"><div class="subfolder-list">${subfolders}</div></div>`;
+          const folderCheckbox = folder.querySelector(".folder-select");
+          folderCheckbox.addEventListener("click", (event) => event.stopPropagation());
+          folderCheckbox.addEventListener("change", () => {
+            folder.querySelectorAll('.activity-item input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = folderCheckbox.checked; });
+            folder.querySelectorAll(".subfolder-select").forEach((checkbox) => { checkbox.checked = folderCheckbox.checked; });
+          });
+          folder.querySelectorAll(".subfolder").forEach((subfolder) => {
+            const subfolderCheckbox = subfolder.querySelector(".subfolder-select");
+            subfolderCheckbox.addEventListener("click", (event) => event.stopPropagation());
+            subfolderCheckbox.addEventListener("change", () => {
+              subfolder.querySelectorAll('.activity-item input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = subfolderCheckbox.checked; });
+              const activityCheckboxes = [...folder.querySelectorAll('.activity-item input[type="checkbox"]')];
+              folderCheckbox.checked = activityCheckboxes.length > 0 && activityCheckboxes.every((checkbox) => checkbox.checked);
+            });
+          });
           list.append(folder);
         });
         content.append(list);
+        const selectAll = content.querySelector('.toolbar input[type="checkbox"]');
+        selectAll.addEventListener("change", () => {
+          list.querySelectorAll('.activity-item input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = selectAll.checked; });
+          list.querySelectorAll(".folder-select").forEach((checkbox) => { checkbox.checked = selectAll.checked; });
+          list.querySelectorAll(".subfolder-select").forEach((checkbox) => { checkbox.checked = selectAll.checked; });
+        });
         document.getElementById("expand-all").addEventListener("click", (event) => {
-          const open = [...list.querySelectorAll("details")].some((section) => !section.open);
-          list.querySelectorAll("details").forEach((section) => section.open = open);
-          event.currentTarget.innerHTML = open ? "⌃ &nbsp;Collapse All" : "⌄ &nbsp;Expand All";
+          const folders = [...list.querySelectorAll(".folder")];
+          const subfolders = [...list.querySelectorAll(".subfolder")];
+          const shouldExpand = folders.some((folder) => !folder.open) || subfolders.some((subfolder) => !subfolder.open);
+          folders.forEach((folder) => { folder.open = shouldExpand; });
+          subfolders.forEach((subfolder) => { subfolder.open = shouldExpand; });
+          event.currentTarget.innerHTML = shouldExpand ? "⌃ &nbsp;Collapse All" : "⌄ &nbsp;Expand All";
         });
         document.getElementById("show-hidden").addEventListener("click", (event) => {
           const shown = document.body.classList.toggle("show-hidden");

@@ -39,8 +39,11 @@
       .notification-card strong { display:block; margin-bottom:5px; color:#0b1f3a; font-size:12px; }
       .notification-card span { font-size:11px; line-height:1.45; }
       main { padding: 28px 32px 44px; max-width: 1440px; margin: 0 auto; }
-      .topline { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 14px; }
+      .return-row { margin: 0 0 12px; }
+      .topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 14px; }
       h1 { margin: 0; font-size: 20px; }
+      .return-button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; border: 1px solid #cbd7e2; border-radius: 7px; background: #fff; color: #0b1f3a; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .return-button:hover { background: #f1f5f9; border-color: #9eafc0; }
       .compared { font-size: 12px; color: #53677d; }
       .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px 18px 16px; border: 1px solid #d5e0e9; border-radius: 8px; background: #fff; box-shadow: 0 2px 5px #0b1f3a0d; }
       .stat { min-height: 60px; display: flex; align-items: center; gap: 11px; padding: 9px 11px; border: 1px solid #d5e0e9; border-radius: 6px; color: #53677d; font-size: 11px; }
@@ -99,21 +102,21 @@
       button.coverage-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
       button.coverage-card:hover { box-shadow: 0 2px 7px #0b1f3a18; }
       @media (max-width: 900px) { .app { grid-template-columns: 68px minmax(0, 1fr); } aside { padding: 12px 7px; } .logo-link { width: 44px; height: 40px; margin: 4px 5px 20px; }.logo { width: 44px; object-fit: cover; object-position: left; } .nav a { font-size: 0; padding: 11px 6px; text-align: center; }.nav a::first-letter { font-size: 15px; } main { padding: 20px 16px 32px; } .stats { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 10px; } .coverage { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-      @media (max-width: 620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.topline, .section-head { align-items: flex-start; flex-direction: column; } .legend { flex-wrap: wrap; }.table { min-width: 680px; }.chapter { overflow-x: auto; } .stats { grid-template-columns: 1fr 1fr; }.stat { gap: 7px; padding: 8px; } }
+      @media (max-width: 620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.topline, .section-head { align-items: flex-start; flex-direction: column; }.return-button { min-height: 34px; } .legend { flex-wrap: wrap; }.table { min-width: 680px; }.chapter { overflow-x: auto; } .stats { grid-template-columns: 1fr 1fr; }.stat { gap: 7px; padding: 8px; } }
     </style>
   </head>
   <body>
     <div class="app">
       <aside aria-label="MindTap navigation">
-        <a class="logo-link" href="/select-title.html" aria-label="Restart migration at Select Title"><img class="logo" src="/cengage-mindtap-logo-2026.svg" alt="Cengage MindTap" /></a>
+        <a class="logo-link" href="select-title.html" aria-label="Restart migration at Select Title"><img class="logo" src="cengage-mindtap-logo-2026.svg" alt="Cengage MindTap" /></a>
         <nav class="nav">
-          <a href="/dashboard" aria-label="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Dashboard</span></a>
-          <a href="/learning-path/" class="active learning-path-link" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M9 4.5v15M12 8h4M12 12h4"/></svg><span>Learning Path</span></a>
-          <a href="/course-settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.7 2.9-2.2-.6-.2.1-1.2.7-.4 2.1h-3.4l-.4-2.1-1.2-.7-.2-.1-2.2.6-1.7-2.9 1.1-1.9.1-.1v-1.4l-.1-.1-1.1-1.9 1.7-2.9 2.2.6.2-.1 1.2-.7.4-2.1h3.4l.4 2.1 1.2.7.2.1 2.2-.6 1.7 2.9-1.1 1.9-.1.1z" transform="translate(0 -2) scale(1 .95)"/></svg><span>Course Settings</span></a>
-          <a href="/gradebook"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5h16v14z"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg><span>Gradebook</span></a>
+          <a href="migration-learning-path.html" aria-label="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Dashboard</span></a>
+          <a href="migration-learning-path.html" class="active learning-path-link" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M9 4.5v15M12 8h4M12 12h4"/></svg><span>Learning Path</span></a>
+          <a href="migration-learning-path.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.7 2.9-2.2-.6-.2.1-1.2.7-.4 2.1h-3.4l-.4-2.1-1.2-.7-.2-.1-2.2.6-1.7-2.9 1.1-1.9.1-.1v-1.4l-.1-.1-1.1-1.9 1.7-2.9 2.2.6.2-.1 1.2-.7.4-2.1h3.4l.4 2.1 1.2.7.2.1 2.2-.6 1.7 2.9-1.1 1.9-.1.1z" transform="translate(0 -2) scale(1 .95)"/></svg><span>Course Settings</span></a>
+          <a href="migration-learning-path.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5h16v14z"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg><span>Gradebook</span></a>
           <hr />
-          <a href="/more-tools"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="5" height="5"/><rect x="11" y="4" width="5" height="5"/><rect x="4" y="11" width="5" height="5"/><rect x="11" y="11" width="5" height="5"/><path d="M19 12v7m-3.5-3.5h7"/></svg><span>More Tools</span></a>
-          <a href="/support"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.9 1.7c-1.1 1-1.7 1.3-1.7 2.8M12 17h.01"/></svg><span>Support</span></a>
+          <a href="migration-learning-path.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="5" height="5"/><rect x="11" y="4" width="5" height="5"/><rect x="4" y="11" width="5" height="5"/><rect x="11" y="11" width="5" height="5"/><path d="M19 12v7m-3.5-3.5h7"/></svg><span>More Tools</span></a>
+          <a href="migration-learning-path.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.9 1.7c-1.1 1-1.7 1.3-1.7 2.8M12 17h.01"/></svg><span>Support</span></a>
         </nav>
       </aside>
       <div class="main">
@@ -123,10 +126,11 @@
           <button class="header-icon" type="button" aria-label="Open notifications" id="notifications-toggle" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count">2</span></button>
           <button class="header-icon" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
           <div class="profile" aria-label="Kendall Heine">KH</div>
-          <section class="notifications" id="notifications" aria-label="Notifications" hidden><div class="notification-title"><strong>Notifications (2)</strong><button type="button" id="close-notifications" aria-label="Close notifications">×</button></div><button class="notification-card" type="button"><strong>New MAST edition available</strong><span>CompTIA Linux+ and LPIC-1 includes updated content and the MAST assignment delivery system.</span></button><button class="notification-card" type="button"><strong>Summer 2026 edition expires July 31</strong><span>The older edition will no longer be available after July 31, 2026. Move to the latest edition.</span></button></section>
+          <section class="notifications" id="notifications" aria-label="Notifications" hidden><div class="notification-title"><strong>Notifications (2)</strong><button type="button" id="close-notifications" aria-label="Close notifications">×</button></div><button class="notification-card" type="button"><strong>The latest MindTap changes to review</strong><span>CompTIA Linux+ and LPIC-1 includes updated course content and an updated assignment delivery system.</span></button><button class="notification-card" type="button"><strong>Summer 2026 edition expires July 31</strong><span>The older edition will no longer be available after July 31, 2026. Move to the latest edition.</span></button></section>
         </header>
         <main>
           <section class="overview" aria-labelledby="overview-title">
+            <div class="return-row"><a class="return-button" id="return-learning-path" href="migration-learning-path.html">Return to Learning Path</a></div>
             <div class="topline"><h1 id="overview-title">Migration overview</h1><span class="compared">174 Learning Path activities</span></div>
             <div class="coverage" aria-label="Migration coverage for all 174 Learning Path activities">
               <div class="coverage-card"><strong>174</strong><span>Activities across the selected Learning Path</span></div>
@@ -138,19 +142,23 @@
             <div class="section-head"><div><h2 id="changes-title">35 activities need review or updates</h2><p>Activities are grouped in the Learning Path folders they belong to. Review each item or mark as reviewed.</p></div></div>
             <div class="review-folders" id="review-folders" aria-label="35 activities grouped by Learning Path folder"></div>
           </section>
-          <p class="footer-note">Matched activities keep their legacy due dates and point values. Review new or changed content before publishing the migrated course.</p>
         </main>
       </div>
     </div>
     <script>
       const resetParams = new URLSearchParams(location.search);
       ["titleStepComplete", "titleEdition", "needsUpdate", "activity", "section", "reviewType", "suggestions", "course"].forEach((key) => resetParams.delete(key));
-      const resetUrl = new URL("/select-title.html", location.origin);
+      const resetUrl = new URL("select-title.html", document.baseURI);
       resetUrl.search = resetParams.toString();
       document.querySelector(".logo-link").href = resetUrl.href;
+      const learningPathParams = new URLSearchParams(location.search);
+      ["needsUpdate", "activity", "section", "reviewType", "suggestions"].forEach((key) => learningPathParams.delete(key));
+      const learningPathUrl = new URL("migration-learning-path.html", document.baseURI);
+      learningPathUrl.search = learningPathParams.toString();
+      document.getElementById("return-learning-path").href = learningPathUrl.href;
       document.querySelectorAll(".nav a").forEach((link) => {
-        const destination = new URL(link.href);
-        if (destination.origin === location.origin && !destination.hash) {
+        const destination = new URL(link.href, document.baseURI);
+        if (!destination.hash) {
           destination.search = location.search;
           link.href = destination.href;
         }
@@ -217,7 +225,7 @@
         folder.className = "review-folder";
         folder.open = true;
         const rows = items.map(({name, section}) => {
-          const reviewUrl = new URL("/review-activity.html", location.origin);
+          const reviewUrl = new URL("review-activity.html", document.baseURI);
           reviewUrl.search = location.search;
           reviewUrl.searchParams.set("course", "Section MW Fall");
           reviewUrl.searchParams.set("activity", name);

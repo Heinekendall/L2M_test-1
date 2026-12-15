@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course option · Cengage</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; color: #454545; background: #f6f6f6; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+      .shell { display: grid; grid-template-columns: 70px 215px minmax(0, 1fr); min-height: 100vh; }
+      .global-nav { display: flex; flex-direction: column; gap: 18px; padding: 26px 8px; color: #fff; background: #344955; text-align: center; font-size: 14px; }
+      .course-nav { display: flex; flex-direction: column; gap: 18px; padding: 40px 36px; color: #0074c8; background: #fff; }
+      .course-nav .active { color: #303030; border-left: 3px solid #344955; padding-left: 10px; }
+      main { min-width: 0; padding: 32px; }
+      .app { display: flex; flex-direction: column; width: min(1180px, 100%); min-height: calc(100vh - 64px); margin: auto; border: 1px solid #d4d4d4; background: #fff; box-shadow: 0 1px 5px #0002; }
+      .header { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 24px; border-bottom: 1px solid #d4d4d4; background: #f8fafc; color: #0b1f3a; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+      .profile { display: grid; flex: none; width: 38px; height: 38px; place-items: center; margin-left: 16px; border-radius: 50%; background: #e9eef4; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 22px 13%; border-bottom: 1px solid #d4d4d4; }
+      .step { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; text-align: center; }
+      .circle { display: grid; width: 30px; height: 30px; place-items: center; border: 2px solid #d4d4d4; border-radius: 50%; color: #3942b0; background: #fff; }
+      .step.complete .circle, .step.active .circle { border-color: #3942b0; }
+      .step.complete .circle { color: #fff; background: #3942b0; }
+      .step.active { color: #191d58; }
+      .content { flex: 1; padding: 30px 48px 40px; }
+      .title-card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px; align-items: center; padding: 24px 30px; color: #fff; background: #191d58; }
+      .book { display: grid; width: 56px; height: 70px; place-items: center; background: linear-gradient(145deg,#d9eff4,#fff); color: #343eb8; font-size: 13px; font-weight: 700; }
+      .title-card h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+      .title-card p { margin: 0; }
+      .notice { display: flex; gap: 14px; align-items: center; margin-bottom: 28px; padding: 18px 24px; border: 1px solid #8ec7f1; border-top: 0; color: #006298; background: #eaf5ff; font-size: 17px; }
+      h2 { margin: 0 0 20px; color: #424242; font-size: 26px; }
+      .options { display: grid; gap: 16px; }
+      .option { display: flex; min-height: 92px; align-items: center; gap: 28px; padding: 22px 28px; border: 1px solid #d3d3d3; border-radius: 9px; background: #fff; color: #424242; font-size: 22px; font-weight: 700; cursor: pointer; }
+      .option[aria-checked="true"] { border: 2px solid #303ac0; background: #f8f9ff; }
+      .radio { display: grid; flex: none; width: 26px; height: 26px; place-items: center; border: 2px solid #888; border-radius: 50%; }
+      .option[aria-checked="true"] .radio { border: 5px solid #303ac0; }
+      .move-details { display: none; margin: -2px 0 8px 100px; }
+      .move-details.visible { display: block; }
+      .summary { margin: 4px 0 22px; padding: 22px 26px; border: 1px solid #d5d5d5; border-radius: 10px; box-shadow: 0 2px 8px #00000018; }
+      .summary h3 { margin: 0 0 10px; font-size: 20px; }
+      .summary > p { margin: 0 0 16px; }
+      .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .summary-card { min-height: 150px; padding: 20px; border: 1px solid #d2d2d2; border-radius: 9px; text-align: center; }
+      .summary-card strong { display: block; margin-bottom: 8px; color: #005ca8; font-size: 20px; line-height: 1.3; }
+      .summary-card p { margin: 0; }
+      .summary-card.review { background: #fff8dc; }
+      .summary-card.review strong { color: #906000; }
+      .course-table { width: 100%; border-collapse: collapse; font-size: 18px; }
+      .course-table th, .course-table td { padding: 12px 14px; border-bottom: 1px solid #ccc; text-align: left; }
+      .course-table th { background: #f2f2f2; font-size: 16px; }
+      .course-table tr:last-child td { border-bottom: 0; }
+      .course-table input { width: 22px; height: 22px; accent-color: #303ac0; vertical-align: middle; }
+      .footer { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; padding: 16px 24px; background: #191d58; }
+      .footer button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; color: #fff; background: #303ac0; font: inherit; font-weight: 700; cursor: pointer; }
+      .footer .back { background: transparent; }
+      @media (max-width: 900px) { .shell { grid-template-columns: 56px 160px minmax(0,1fr); } .course-nav { padding: 28px 18px; } main { padding: 16px; } .content { padding: 24px; } }
+      @media (max-width: 620px) { .shell { grid-template-columns: 48px minmax(0,1fr); } .course-nav { display: none; } main { padding: 0; } .app { min-height: 100vh; border: 0; } .steps { padding: 18px 5%; } .content { padding: 18px 14px 26px; } .title-card { padding: 18px; gap: 14px; } .title-card h1 { font-size: 19px; } .notice { padding: 14px; font-size: 15px; } h2 { font-size: 22px; } .option { min-height: 76px; gap: 16px; padding: 16px; font-size: 18px; } .move-details { margin-left: 20px; } .summary { padding: 16px; } .summary-grid { grid-template-columns: 1fr; } .summary-card { min-height: 0; } .course-table { font-size: 14px; } .course-table th, .course-table td { padding: 9px 6px; } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="global-nav" aria-label="Canvas navigation"><div>▦<br />Canvas</div><div>⌂<br />Account</div><div>⚙<br />Admin</div><div>▣<br />Courses</div><div>？<br />Help</div></aside>
+      <nav class="course-nav" aria-label="Course navigation"><span>Home</span><span>Announcements</span><span>Assignments</span><span>Discussions</span><span>Grades</span><span>People</span><span>Pages</span><span class="active">Cengage</span><span>Files</span><span>Syllabus</span><span>Outcomes</span><span>Rubrics</span><span>Quizzes</span><span>Modules</span><span>BigBlueButton</span><span>Collaborations</span><span>Bookshelf</span></nav>
+      <main>
+        <section class="app" aria-label="Course option">
+          <header class="header"><span>CompTIA Linux+ and LPIC-1 Guide to Linux Certification</span><span class="profile" aria-label="Kendall Heine">KH</span></header>
+          <nav class="steps" aria-label="Migration steps"><div class="step complete"><span class="circle">✓</span><span>Select Title</span></div><div class="step active" aria-current="step"><span class="circle">2</span><span>Course Option</span></div><div class="step"><span class="circle">3</span><span>Course Details</span></div></nav>
+          <section class="content">
+            <div class="title-card"><div class="book" aria-hidden="true">Linux+</div><div><h1>CompTIA Linux+ and LPIC-1 Guide to Linux Certification</h1><p>MindTap + eBook</p></div></div>
+            <div class="notice" role="note"><span aria-hidden="true">ⓘ</span><div>Your course will have the latest MindTap updates, including improved activity editing and student accommodation settings.</div></div>
+            <h2>How do you want to integrate with Cengage?</h2>
+            <div class="options" role="radiogroup" aria-label="Course integration option">
+              <button class="option" type="button" role="radio" aria-checked="false" data-option="create"><span class="radio" aria-hidden="true"></span><span>Create a new course from scratch</span></button>
+              <button class="option" type="button" role="radio" aria-checked="false" data-option="copy"><span class="radio" aria-hidden="true"></span><span>Copy an existing course</span></button>
+              <button class="option" type="button" role="radio" aria-checked="true" data-option="move"><span class="radio" aria-hidden="true"></span><span>Move your course to the latest MindTap</span></button>
+              <div class="move-details visible" id="move-details">
+                <section class="summary" aria-labelledby="summary-title">
+                  <h3 id="summary-title">Review the new MindTap content changes</h3>
+                  <p>Review the migration summary. Matched activities and course settings will carry over; the remaining content may need review or rework.</p>
+                  <div class="summary-grid">
+                    <article class="summary-card"><strong>80% automatically matched content.</strong><p>Existing activities can carry over due dates, points, and assignment settings into your new course.</p></article>
+                    <article class="summary-card review"><strong>20% of new content needs review</strong><p>New or changed content may need to be reviewed, including new activity types added to improve your teaching.</p></article>
+                  </div>
+                </section>
+                <table class="course-table" aria-label="Select the legacy course to move"><thead><tr><th></th><th>Course Name</th><th>Start Date</th><th>End Date</th></tr></thead><tbody>
+                  <tr><td><input type="radio" name="course" value="Section MW Fall" checked aria-label="Select Section MW Fall" /></td><td>Section MW Fall</td><td>08/21/2025</td><td>12/18/2025</td></tr>
+                  <tr><td><input type="radio" name="course" value="Summer Linux" aria-label="Select Summer Linux" /></td><td>Summer Linux</td><td>05/25/2026</td><td>07/20/2026</td></tr>
+                </tbody></table>
+              </div>
+            </div>
+          </section>
+          <footer class="footer"><button class="back" type="button" id="back">‹ Back to Select Title</button><button type="button" id="continue">CONTINUE</button></footer>
+        </section>
+      </main>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const choices = [...document.querySelectorAll(".option")];
+      const moveDetails = document.getElementById("move-details");
+      const requestedCourse = params.get("course") || "Section MW Fall";
+      const courseRadio = [...document.querySelectorAll('input[name="course"]')].find((radio) => radio.value === requestedCourse);
+      if (courseRadio) courseRadio.checked = true;
+      let selectedOption = "move";
+      choices.forEach((choice) => choice.addEventListener("click", () => {
+        selectedOption = choice.dataset.option;
+        choices.forEach((item) => item.setAttribute("aria-checked", String(item === choice)));
+        moveDetails.classList.toggle("visible", selectedOption === "move");
+      }));
+      const go = (file) => { const url = new URL(file, document.baseURI); url.search = params.toString(); location.href = url.href; };
+      document.getElementById("back").addEventListener("click", () => go("select-title.html"));
+      document.getElementById("continue").addEventListener("click", () => {
+        const course = document.querySelector('input[name="course"]:checked')?.value || "Section MW Fall";
+        params.set("course", course);
+        params.set("courseOption", selectedOption);
+        params.set("titleStepComplete", "true");
+        go("course-details.html");
+      });
+    </script>
+  </body>
+</html>

@@ -1,18 +1,9 @@
 {
   "outputDirectory": ".",
   "rewrites": [
-    { "source": "/select-title.html", "destination": "/select-title.html" },
-    { "source": "/course-details.html", "destination": "/course-details.html" },
-    { "source": "/migration-review.html", "destination": "/migration-review.html" },
-    { "source": "/migration-overview.html", "destination": "/migration-overview.html" },
-    { "source": "/review-activity.html", "destination": "/review-activity.html" },
-    { "source": "/migration-learning-path.html", "destination": "/migration-learning-path.html" },
-    { "source": "/learning-path", "destination": "/learning-path/index.html" },
-    { "source": "/learning-path/", "destination": "/learning-path/index.html" },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/learning-path", "destination": "/migration-learning-path.html" },
+    { "source": "/learning-path/", "destination": "/migration-learning-path.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {

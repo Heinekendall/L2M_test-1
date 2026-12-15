@@ -82,7 +82,11 @@
       document.querySelector("#course-name").value = `${title} - ${course}`;
       document.querySelector("#start-date").value = startDate;
       document.querySelector("#end-date").value = endDate;
-      document.querySelector("#back").addEventListener("click", () => history.back());
+      document.querySelector("#back").addEventListener("click", () => {
+        const backUrl = new URL("course-options.html", document.baseURI);
+        backUrl.search = params.toString();
+        location.href = backUrl.href;
+      });
       document.querySelector("#course-details-form").addEventListener("submit", (event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
@@ -92,7 +96,9 @@
         params.set("startDate", form.get("startDate"));
         params.set("endDate", form.get("endDate"));
         params.set("titleStepComplete", "true");
-        location.href = `/learning-path/?${params.toString()}`;
+        const learningPathUrl = new URL("migration-learning-path.html", document.baseURI);
+        learningPathUrl.search = params.toString();
+        location.href = learningPathUrl.href;
       });
     </script>
   </body>

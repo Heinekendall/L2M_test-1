@@ -379,8 +379,7 @@
                   ><strong
                     >CompTIA Linux+ and LPIC-1 Guide to Linux
                     Certification</strong
-                  ><span>11th Edition · ISBN-13: 9781305945920 · Eldra P. Solomon, Charles E. Martin, Diana W. Martin, Linda R. Berg</span
-                  ><span>MindTap + eBook</span
+                  ><span>New edition · MindTap + eBook</span
                   ><span class="badge latest">Latest MindTap updated</span></span
                 >
               </button>
@@ -436,8 +435,9 @@
         const params = new URLSearchParams(location.search);
         params.set("titleEdition", selectedEdition);
         params.set("titleStepComplete", "true");
-        const courseOptionsUrl = new URL(`./?${params.toString()}`, location.href);
-        location.href = courseOptionsUrl.toString();
+        const courseOptionsUrl = new URL("course-options.html", document.baseURI);
+        courseOptionsUrl.search = params.toString();
+        location.href = courseOptionsUrl.href;
       });
     </script>
   </body>

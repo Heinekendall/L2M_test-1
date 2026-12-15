@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Review MAST migration</title>
+    <title>Review MindTap migration</title>
     <style>
       * {
         box-sizing: border-box;
@@ -437,7 +437,7 @@
         ><span>Quizzes</span><span>Modules</span>
       </nav>
       <main class="main">
-        <section class="app" aria-label="MAST course migration">
+        <section class="app" aria-label="MindTap course migration">
           <header class="app-header">
             <span class="brand">CompTIA Linux+ and LPIC-1 Guide to Linux Certification</span>
             <span class="profile" aria-label="Kendall Heine">KH</span>
@@ -472,7 +472,7 @@
                 </div>
               </article>
             </section>
-            <section class="edition-target" aria-label="Selected MAST content">
+            <section class="edition-target" aria-label="Selected MindTap content">
               <h2>Moving to the latest MindTap course</h2>
               <p>
                 CompTIA Linux+ and LPIC-1 Guide to Linux Certification · New
@@ -487,7 +487,7 @@
           </section>
           <section id="details" class="content" hidden>
             <div class="eyebrow">
-              MAST migration · <span class="course-name">Summer Linux</span>
+              MindTap migration · <span class="course-name">Summer Linux</span>
             </div>
             <h1>Confirm course details</h1>
             <p class="intro">
@@ -497,7 +497,7 @@
             <section class="carryover">
               <h2>Due dates and settings updated</h2>
               <p>
-                All course dates and settings are applied to MAST. Matched
+                All course dates and settings are applied to MindTap. Matched
                 activities keep their due dates and points; review the remaining
                 20% before finalizing.
               </p>
@@ -506,7 +506,7 @@
               <label class="field full"
                 >Course name<input
                   id="course-name"
-                  value="Summer Linux — MAST" /></label
+                  value="Summer Linux — MindTap" /></label
               ><label class="field"
                 >Course start date<input value="05/25/2026" /></label
               ><label class="field"
@@ -518,12 +518,12 @@
           </section>
           <section id="complete" class="content" hidden>
             <div class="eyebrow">
-              MAST migration · <span class="course-name">Summer Linux</span>
+              MindTap migration · <span class="course-name">Summer Linux</span>
             </div>
             <div class="success">
               <h1>Migration choices ready</h1>
               <p>
-                Your selected MAST edition, content decisions, and preserved
+                Your selected MindTap edition, content decisions, and preserved
                 course settings are summarized. The migrated course is ready for
                 final review.
               </p>
@@ -545,7 +545,7 @@
       document
         .querySelectorAll("#course-label, .course-name")
         .forEach((node) => (node.textContent = course));
-      document.querySelector("#course-name").value = `${course} — MAST`;
+      document.querySelector("#course-name").value = `${course} — MindTap`;
       const review = document.querySelector("#review");
       const details = document.querySelector("#details");
       const complete = document.querySelector("#complete");
@@ -565,7 +565,7 @@
       const selections = [
         "80% of activities match automatically",
         "20% need review or rework",
-        "Due dates and course settings are updated for MAST",
+        "Due dates and course settings are updated for MindTap",
       ];
       const populateList = (list, items) => {
         list.replaceChildren(
@@ -580,7 +580,7 @@
         populateList(document.querySelector("#final-summary"), [
           `Legacy course: ${course}`,
           "80% of activities match automatically; 20% need review or rework",
-          "Due dates and course settings: updated for MAST",
+          "Due dates and course settings: updated for MindTap",
           ...selections,
         ]);
         review.hidden = target !== "review";
@@ -615,7 +615,9 @@
             learningPathParams.set("id", "43891916");
           if (!learningPathParams.has("eISBN"))
             learningPathParams.set("eISBN", "9798214027715");
-          location.href = `/learning-path/?${learningPathParams.toString()}`;
+          const learningPathUrl = new URL("migration-learning-path.html", document.baseURI);
+          learningPathUrl.search = learningPathParams.toString();
+          location.href = learningPathUrl.href;
           return;
         }
 

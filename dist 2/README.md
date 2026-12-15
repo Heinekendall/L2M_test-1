@@ -1,31 +1,17 @@
-# Course Copy Prototype — Developer Handoff
+# MindTap course migration prototype
 
-This folder is the production-built static prototype. It includes the latest Canvas LMS course-copy flow, date shifting, break and holiday selection, date-management behavior, and Learning Path updates.
+This is a standalone static prototype. Its main flow is Select Title → Course Option → Course Details → Learning Path. It does not need to load the Cengage application.
 
 ## Open locally
 
-Serve this folder from a local web server, then open:
+Open `select-title.html` to start the flow. You can also open `index.html`, which redirects to Select Title. The Learning Path page is `migration-learning-path.html`; `/learning-path/` redirects to the same standalone page.
 
-`/?snapshotId=204465&id=43891916&eISBN=9798214027715`
+## Deploy to Vercel
 
-The flow opens on **Select Your Title**. Choose the latest MAST edition or the older Summer 2026 edition, then continue to Course Option and the course migration and date-management steps.
+- Set the project root to this folder (`dist 2`).
+- Use the **Other** framework preset.
+- Leave install and build commands blank.
+- Set the output directory to `.`.
+- Redeploy after changing these files so the hosted prototype receives the updates.
 
-Do not open `index.html` directly from the filesystem; the prototype expects to run from an HTTP server.
-
-## Upload to Vercel
-
-- Framework Preset: **Other**
-- Install Command: leave blank
-- Build Command: leave blank
-- Output Directory: `.`
-
-`vercel.json` provides the single-page-app rewrite and the service-worker headers required by the mock API layer.
-
-## Contents
-
-- `index.html`: application entry point
-- `assets/`: compiled JavaScript and image assets
-- `mockServiceWorker.js`: local mock service worker
-- `vercel.json`: hosting configuration
-
-This package contains compiled output only. Make future code changes in the source repository and rebuild the package rather than editing the hashed files in `assets/`.
+`vercel.json` maps `/learning-path` to the standalone Learning Path and sends the site root to Select Title.
