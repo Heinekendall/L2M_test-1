@@ -235,7 +235,7 @@
           const alternatives = items.filter((item) => item.name !== name).map((item) => item.name);
           reviewUrl.searchParams.set("suggestions", JSON.stringify(alternatives));
           const type = name.startsWith("Chapter ") && name.includes("Level Up") ? "Level Up activity" : name.split(":", 1)[0];
-          return `<div class="review-item"><div><span class="review-item-name">${name}</span><span class="review-item-type">${type} · ${section}</span></div><span class="pill review">Needs update</span><a class="review-action" href="${reviewUrl.href}" target="_blank" rel="noopener">Review activity</a></div>`;
+          return `<div class="review-item"><div><span class="review-item-name">${name}</span><span class="review-item-type">${type} · ${section}</span></div><span class="pill review">Needs update</span><a class="review-action" href="${reviewUrl.href}">Review activity</a></div>`;
         }).join("");
         folder.innerHTML = `<summary><span>${folderName}</span><small>${items.length} activities need review or updates</small></summary>${rows}`;
         folders.append(folder);
