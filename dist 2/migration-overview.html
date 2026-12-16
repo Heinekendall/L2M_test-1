@@ -219,6 +219,7 @@
         if (!grouped.has(folder)) grouped.set(folder, []);
         grouped.get(folder).push({name, section});
       });
+      grouped.delete(folderNames["Level Up · XK0-006 Certification Exam"]);
       const folders = document.getElementById("review-folders");
       grouped.forEach((items, folderName) => {
         const folder = document.createElement("details");

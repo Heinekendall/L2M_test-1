@@ -158,7 +158,7 @@
               <div class="meta"><span>Legacy course: <b>Section MW Fall</b></span><span>Due date: <b>Sep 26, 2025</b></span><span>Points: <b>15</b></span><span>MindTap match: <b>No matching activity</b></span></div>
             </div>
             <span class="badge">Not moved</span>
-            <p class="explanation">This activity has no direct match in the latest MindTap course and was not moved automatically. Choose a related MindTap activity as a replacement, or mark this legacy activity as reviewed and handle it separately.</p>
+            <p class="explanation">This activity is from the previous MindTap course and is not included in the updated MindTap course you are viewing. It was not moved automatically. Review the suggested activities below and choose a suitable replacement, or mark this activity as reviewed and handle it separately.</p>
           </section>
           <section aria-labelledby="suggestions-title">
             <div class="section-head"><h2 id="suggestions-title">Possible replacements from your Learning Path</h2><p>Choose a related activity if you want it to take the place of the unmatched legacy activity.</p></div>
@@ -253,9 +253,9 @@
       if (isUpdateReview && activityName) {
         document.querySelector(".legacy-card .eyebrow").textContent = sectionName || "Learning Path activity";
         document.getElementById("legacy-title").textContent = activityName;
-        document.querySelector(".legacy-card .meta").innerHTML = `<span>Course: <b>Section MW Fall</b></span><span>Learning Path folder: <b>${sectionName || "Linux+"}</b></span><span>Content version: <b>Latest MindTap content</b></span><span>State: <b>Needs review or update</b></span>`;
+        document.querySelector(".legacy-card .meta").innerHTML = `<span>Course: <b>Section MW Fall</b></span><span>Learning Path folder: <b>${sectionName || "Linux+"}</b></span><span>Match status: <b>No direct match in the latest course</b></span><span>State: <b>Needs review or update</b></span>`;
         document.querySelector(".legacy-card .badge").textContent = "Needs update";
-        document.querySelector(".legacy-card .explanation").textContent = "Review this activity in the latest MindTap content. Matched course settings, including due dates and point values, carry over automatically; check the activity details before completing the move.";
+        document.querySelector(".legacy-card .explanation").textContent = "This activity is from the previous MindTap course and is not included in the updated MindTap course you are viewing. It was not moved automatically. Review the suggested activities below and choose a suitable replacement, or mark this activity as reviewed and handle it separately.";
         const suggestionSection = document.querySelector("section[aria-labelledby='suggestions-title']");
         suggestionSection.innerHTML = `<div class="section-head"><h2 id="suggestions-title">Suggested replacements from this folder</h2><p>These activities are already in the same Learning Path folder and may be a closer fit.</p></div><div class="suggestions" id="replacement-choices"></div>`;
         const choices = document.getElementById("replacement-choices");
