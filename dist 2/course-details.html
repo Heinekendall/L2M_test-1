@@ -74,8 +74,8 @@
     <script>
       const params = new URLSearchParams(location.search);
       const course = params.get("course") || "Section MW Fall";
-      const startDate = params.get("startDate") || (course === "Summer Linux" ? "05/25/2026" : "08/21/2025");
-      const endDate = params.get("endDate") || (course === "Summer Linux" ? "07/20/2026" : "12/18/2025");
+      const startDate = params.get("startDate") || (course === "Summer Linux" ? "05/25/2026" : "01/06/2026");
+      const endDate = params.get("endDate") || (course === "Summer Linux" ? "07/20/2026" : "05/15/2027");
       const title = params.get("title") || "CompTIA Linux+ and LPIC-1 Guide to Linux Certification";
       document.querySelector(".course-title").textContent = title;
       document.querySelector(".title-card h1").textContent = title;
