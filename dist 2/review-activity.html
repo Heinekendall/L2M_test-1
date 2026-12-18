@@ -44,6 +44,7 @@
       .eyebrow { margin: 0 0 7px; color: #8b5b00; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
       h2 { margin: 0 0 8px; font-size: 19px; }
       .badge { align-self: start; padding: 6px 11px; border-radius: 18px; background: #fff1d7; color: #956000; font-size: 11px; font-weight: 700; }
+      .badge.custom-created { background: #fff7d6; color: #8c6300; }
       .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 14px 0 0; color: #415b75; font-size: 12px; }
       .meta b { color: #173657; }
       .explanation { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px solid #efd59f; color: #344b62; font-size: 13px; line-height: 1.55; }
@@ -62,10 +63,17 @@
       .done { padding: 10px 15px; border: 0; border-radius: 5px; background: #1b285f; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
       .notice { margin: 12px 0 0; color: #176744; font-size: 12px; }
       .notice:empty { display: none; }
+      .create-activity-button { min-height: 42px; padding: 0 16px; border: 1px solid #0b1f3a; border-radius: 7px; background: #0b1f3a; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+      .create-activity-button:hover { background: #1b3152; }
+      .created-activity { margin-top: 16px; padding: 14px 16px; border: 1px solid #b8d7c5; border-radius: 8px; background: #f1f8f4; }
+      .created-activity h3 { margin: 0 0 5px; font-size: 14px; }
+      .created-activity p { margin: 0; color: #3d4a60; font-size: 12px; line-height: 1.5; }
       .suggestion .suggestion-folder { margin: 0 0 8px; color: #61778d; font-size: 10px; }
       .suggestion .select { transition: background .15s ease, border-color .15s ease; }
       .preview-title { margin: 0 0 8px; padding: 0; border: 0; background: none; color: #0b1f3a; font: inherit; font-size: 15px; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; }
       .preview-title:hover { color: #007085; text-decoration: underline; }
+      .preview-title.is-hidden-activity { display: inline-flex; align-items: flex-start; gap: 7px; }
+      .hidden-activity-icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: #53677d; }
       .preview-overlay[hidden] { display: none; }
       .preview-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: #0b1f3a80; }
       .preview-modal { display: flex; flex-direction: column; gap: 16px; width: min(968px, 100%); height: min(602px, 100%); padding: 24px; border: 1px solid #dee5ee; border-radius: 8px; background: #fff; box-shadow: 0 2px 6px #0000002e; overflow: hidden; }
@@ -250,16 +258,26 @@
       const overviewUrl = new URL("migration-overview.html", document.baseURI);
       overviewUrl.search = backParams.toString();
       document.getElementById("back").href = overviewUrl.href;
+      const isCustomCreatedActivity = activityName === "Quiz: Chapter 03 Exploring Linux Filesystems";
       if (isUpdateReview && activityName) {
         document.querySelector(".legacy-card .eyebrow").textContent = sectionName || "Learning Path activity";
         document.getElementById("legacy-title").textContent = activityName;
-        document.querySelector(".legacy-card .meta").innerHTML = `<span>Course: <b>Section MW Fall</b></span><span>Learning Path folder: <b>${sectionName || "Linux+"}</b></span><span>Match status: <b>No direct match in the latest course</b></span><span>State: <b>Needs review or update</b></span>`;
+        const safe = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char]);
+        document.querySelector(".legacy-card .meta").innerHTML = `<span>Course: <b>${safe(params.get("course") || "Section MW Fall")}</b></span><span>Learning Path folder: <b>${safe(sectionName || "Linux+")}</b></span><span>Match status: <b>${isCustomCreatedActivity ? "Custom-created activity · Not carried over" : "No direct match in the latest course"}</b></span><span>State: <b>Needs review or update</b></span>`;
         document.querySelector(".legacy-card .badge").textContent = "Needs update";
         document.querySelector(".legacy-card .explanation").textContent = "This activity is from the previous MindTap course and is not included in the updated MindTap course you are viewing. It was not moved automatically. Review the suggested activities below and choose a suitable replacement, or mark this activity as reviewed and handle it separately.";
         const suggestionSection = document.querySelector("section[aria-labelledby='suggestions-title']");
-        suggestionSection.innerHTML = `<div class="section-head"><h2 id="suggestions-title">Suggested replacements from this folder</h2><p>These activities are already in the same Learning Path folder and may be a closer fit.</p></div><div class="suggestions" id="replacement-choices"></div>`;
+        if (isCustomCreatedActivity) {
+          document.querySelector(".legacy-card .badge").textContent = "Custom-created activity";
+          document.querySelector(".legacy-card .badge").classList.add("custom-created");
+          document.querySelector(".legacy-card .explanation").textContent = "This custom-created activity from the previous MindTap course cannot be carried over to the updated course. Create a new activity here to keep this content in your current course.";
+          suggestionSection.innerHTML = `<div class="section-head"><div><h2 id="suggestions-title">Create this activity in your updated course</h2><p>Custom-created activities cannot be carried over automatically. You can create a new activity here.</p></div></div><button class="create-activity-button" id="create-custom-activity" type="button">Create New Activity</button><div class="created-activity" id="created-custom-activity" hidden><h3 id="created-activity-title"></h3><p id="created-activity-details"></p></div>`;
+          document.querySelector(".footer p").textContent = "After creating the activity, mark the previous activity as reviewed.";
+        } else {
+          suggestionSection.innerHTML = `<div class="section-head"><h2 id="suggestions-title">Suggested replacements from this folder</h2><p>These activities are already in the same Learning Path folder and may be a closer fit.</p></div><div class="suggestions" id="replacement-choices"></div>`;
+        }
         const choices = document.getElementById("replacement-choices");
-        replacementChoices.filter((name) => name !== activityName).slice(0, 3).forEach((name) => {
+        if (choices) replacementChoices.filter((name) => name !== activityName).slice(0, 3).forEach((name) => {
           const card = document.createElement("article");
           card.className = "suggestion";
           const eyebrow = document.createElement("p");
@@ -269,10 +287,19 @@
           title.className = "preview-title";
           title.type = "button";
           title.dataset.previewActivity = name;
-          title.setAttribute("aria-label", `Preview ${name}`);
-          title.textContent = name;
+          const isHiddenSuggestion = name === "Simulation 2-1: Install Fedora Workstation Linux on a VM";
+          title.setAttribute("aria-label", `${isHiddenSuggestion ? "Hidden activity. " : ""}Preview ${name}`);
+          if (isHiddenSuggestion) {
+            title.classList.add("is-hidden-activity");
+            title.innerHTML = `<svg class="hidden-activity-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.1 3.51 3.51 2.1l18.39 18.39-1.41 1.41-3.05-3.05A12.8 12.8 0 0 1 12 20C6.5 20 2 16.5 0 12c.88-1.98 2.34-3.67 4.15-4.88L2.1 3.51ZM12 6c5.5 0 10 4 12 6-0.75 1.69-1.87 3.16-3.27 4.3l-3.04-3.04A4 4 0 0 0 10.74 7.3L8.8 5.36A13.2 13.2 0 0 1 12 6Zm-2 6a2 2 0 0 0 2 2c.25 0 .49-.05.71-.13l-2.58-2.58c-.08.22-.13.46-.13.71Z"/></svg><span>${safe(name)}</span>`;
+          } else {
+            title.setAttribute("aria-label", `Preview ${name}`);
+            title.textContent = name;
+          }
           const description = document.createElement("p");
-          description.textContent = "This activity is in the same folder. Review its content to decide whether it is a suitable replacement.";
+          description.textContent = isHiddenSuggestion
+            ? "This activity is in the same folder but has been marked as hidden. Setting it as a replacement will make it visible to students. Review its content to decide whether it is a suitable replacement."
+            : "This activity is in the same folder. Review its content to decide whether it is a suitable replacement.";
           const select = document.createElement("button");
           select.className = "select";
           select.type = "button";
@@ -281,8 +308,8 @@
           card.append(eyebrow, title, description, select);
           choices.append(card);
         });
-        if (!choices.children.length) choices.innerHTML = `<p>No suggested alternatives were found in this folder. You can still review the activity and mark it as reviewed.</p>`;
-        document.querySelector(".footer p").textContent = "Done reviewing? Mark this activity as reviewed, or select a replacement above.";
+        if (choices && !choices.children.length) choices.innerHTML = `<p>No suggested alternatives were found in this folder. You can still review the activity and mark it as reviewed.</p>`;
+        if (!isCustomCreatedActivity) document.querySelector(".footer p").textContent = "Done reviewing? Mark this activity as reviewed, or select a replacement above.";
       }
       const resetParams = new URLSearchParams(location.search);
       ["titleStepComplete", "titleEdition", "needsUpdate", "activity", "section", "reviewType", "suggestions", "course"].forEach((key) => resetParams.delete(key));
@@ -377,18 +404,52 @@
       document.getElementById("close-notifications").addEventListener("click", () => setNotificationsOpen(false));
       const settingsModal = document.getElementById("replacement-settings-modal");
       let pendingReplacement = null;
+      let pendingCustomActivity = false;
       const showSettingsTab = (tabName) => {
         document.querySelectorAll("[data-settings-tab]").forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.settingsTab === tabName)));
         document.querySelectorAll("#assignment-fields > .assignment-field").forEach((field) => { field.hidden = tabName !== "details"; });
         document.getElementById("settings-extra").hidden = tabName !== "settings";
         document.getElementById("accommodation-note").hidden = tabName !== "accommodations";
       };
-      const closeSettingsModal = () => { settingsModal.hidden = true; pendingReplacement = null; };
+      const closeSettingsModal = () => {
+        settingsModal.hidden = true;
+        pendingReplacement = null;
+        if (pendingCustomActivity) document.getElementById("confirm-replacement-settings").textContent = "Confirm";
+        pendingCustomActivity = false;
+      };
       document.querySelectorAll("[data-settings-tab]").forEach((tab) => tab.addEventListener("click", () => showSettingsTab(tab.dataset.settingsTab)));
       document.getElementById("close-replacement-settings").addEventListener("click", closeSettingsModal);
       document.getElementById("cancel-replacement-settings").addEventListener("click", closeSettingsModal);
       settingsModal.addEventListener("click", (event) => { if (event.target === settingsModal) closeSettingsModal(); });
       document.getElementById("confirm-replacement-settings").addEventListener("click", () => {
+        if (pendingCustomActivity) {
+          const title = document.getElementById("replacement-title").value.trim();
+          if (!title) { document.getElementById("replacement-title").focus(); return; }
+          const created = {
+            title,
+            description: document.getElementById("replacement-description").value.trim(),
+            section: sectionName || "Learning Path folder",
+            dueDate: document.getElementById("replacement-due").value,
+            points: document.getElementById("replacement-points").value,
+            createdAt: new Date().toISOString(),
+          };
+          try {
+            const savedActivities = JSON.parse(localStorage.getItem("l2m-custom-created-activities") || "[]");
+            savedActivities.push(created);
+            localStorage.setItem("l2m-custom-created-activities", JSON.stringify(savedActivities));
+          } catch { /* Keep the activity creation confirmation available in this page session. */ }
+          const result = document.getElementById("created-custom-activity");
+          result.hidden = false;
+          document.getElementById("created-activity-title").textContent = title;
+          const dueText = created.dueDate ? `Due ${created.dueDate}` : "No due date set";
+          const pointsText = created.points ? `${created.points} points` : "Points not set";
+          document.getElementById("created-activity-details").textContent = `${created.section} · ${dueText} · ${pointsText}`;
+          document.getElementById("create-custom-activity").textContent = "Create Another Activity";
+          notice.textContent = `${title} was created in this course.`;
+          closeSettingsModal();
+          result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
         if (!pendingReplacement) return;
         pendingReplacement.button.setAttribute("aria-pressed", "true");
         pendingReplacement.button.textContent = "Selected as replacement";
@@ -412,6 +473,20 @@
           settingsModal.hidden = false;
           document.getElementById("replacement-title").focus();
         });
+      });
+      document.getElementById("create-custom-activity")?.addEventListener("click", () => {
+        pendingCustomActivity = true;
+        pendingReplacement = null;
+        document.getElementById("assignment-modal-title").textContent = `Create activity: ${activityName || "Custom activity"}`;
+        document.getElementById("replacement-title").value = activityName || "";
+        document.getElementById("replacement-description").value = "";
+        document.getElementById("replacement-available").value = "";
+        document.getElementById("replacement-due").value = "";
+        document.getElementById("replacement-points").value = "";
+        document.getElementById("confirm-replacement-settings").textContent = "Create Activity";
+        showSettingsTab("details");
+        settingsModal.hidden = false;
+        document.getElementById("replacement-title").focus();
       });
       document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !settingsModal.hidden) closeSettingsModal(); });
       document.getElementById("mark-reviewed").addEventListener("click", (event) => {

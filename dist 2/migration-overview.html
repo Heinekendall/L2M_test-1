@@ -45,6 +45,7 @@
       .return-button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; border: 1px solid #cbd7e2; border-radius: 7px; background: #fff; color: #0b1f3a; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
       .return-button:hover { background: #f1f5f9; border-color: #9eafc0; }
       .compared { font-size: 12px; color: #53677d; }
+      .migration-disclaimer { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #b7d5f2; border-radius: 6px; background: #eaf4ff; color: #23496f; font-size: 12px; line-height: 1.5; }
       .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px 18px 16px; border: 1px solid #d5e0e9; border-radius: 8px; background: #fff; box-shadow: 0 2px 5px #0b1f3a0d; }
       .stat { min-height: 60px; display: flex; align-items: center; gap: 11px; padding: 9px 11px; border: 1px solid #d5e0e9; border-radius: 6px; color: #53677d; font-size: 11px; }
       .stat strong { color: #26764e; font-size: 22px; }
@@ -79,6 +80,7 @@
       .sub { display: block; margin-top: 3px; color: #61778d; font-size: 10px; }
       .pill { display: inline-block; padding: 4px 9px; border-radius: 14px; background: #e8f4ed; color: #28714d; font-size: 10px; font-weight: 700; white-space: nowrap; }
       .pill.replace { background: #f1ebfa; color: #6e4bb0; }.pill.new { background: #e7f5f8; color: #007f9d; }.pill.review { background: #fff1d7; color: #956000; }
+      .pill.custom-activity { background: #eaf4ff; color: #0a56a4; }
       .settings { color: #415b75; font-size: 10px; font-weight: 600; }
       .row-new { background: #f3f9fb; }.row-review { background: #fffaf1; }
       .review-link { display: block; margin-top: 4px; color: #007c9a; font-size: 10px; }
@@ -92,6 +94,32 @@
       .review-item .pill { background: #fff1d7; color: #956000; }
       .review-action { padding: 7px 10px; border: 1px solid #97b7c5; border-radius: 5px; color: #075d7c; background: #fff; font-size: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
       .review-action:hover { background: #eef7fa; }
+      .review-action-button { padding: 7px 10px; border: 1px solid #97b7c5; border-radius: 5px; color: #075d7c; background: #fff; font-size: 10px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+      .review-action-button:hover { background: #eef7fa; }
+      .missing-settings-note { display: block; margin-top: 5px; color: #0a56a4; font-size: 10px; line-height: 1.4; }
+      .review-item--missing-settings { background: #fff; }
+      .settings-status { max-width: 146px; white-space: normal; text-align: center; line-height: 1.3; }
+      .review-item .settings-status.review { background: #eaf4ff; color: #0a56a4; }
+      .assignment-overlay[hidden] { display: none; }
+      .assignment-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: #0b1f3a80; }
+      .assignment-modal { position: relative; display: flex; flex-direction: column; gap: 16px; width: min(760px, 100%); max-height: min(760px, 100%); padding: 24px; overflow: auto; border: 1px solid #dee5ee; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px #0000001a; }
+      .assignment-heading { margin: 0; padding-right: 40px; font-size: 20px; line-height: 32px; }
+      .assignment-close { position: absolute; top: 8px; right: 8px; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #0b1f3a; font-size: 24px; cursor: pointer; }
+      .assignment-tabs { display: flex; gap: 0; border-bottom: 1px solid #dee5ee; }
+      .assignment-tabs button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px; border: 0; border-bottom: 3px solid transparent; background: #fff; color: #56667a; font-size: 14px; cursor: pointer; white-space: nowrap; }
+      .assignment-tabs button[aria-selected="true"] { border-bottom-color: #008eba; color: #0b1f3a; font-weight: 700; }
+      .assignment-tab-icon { display: inline-grid; width: 20px; height: 20px; place-items: center; font-size: 16px; }
+      .assignment-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; overflow-y: auto; }
+      .assignment-fields [hidden] { display: none !important; }
+      .assignment-field { display: grid; align-content: start; gap: 8px; color: #0b1f3a; font-size: 14px; font-weight: 600; }
+      .assignment-field.full { grid-column: 1/-1; }
+      .assignment-field input,.assignment-field textarea { width: 100%; min-height: 40px; padding: 8px; border: 1px solid #8b99aa; border-radius: 8px; background: #fff; color: #3d4a60; font: inherit; font-size: 16px; font-weight: 400; }
+      .assignment-field textarea { min-height: 80px; resize: vertical; }
+      .assignment-copy { margin: 0; color: #3d4a60; font-size: 14px; line-height: 20px; }
+      .assignment-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+      .assignment-actions button { min-height: 40px; padding: 8px 16px; border: 1px solid #c5cedb; border-radius: 8px; background: #fff; color: #0b1f3a; font-size: 16px; cursor: pointer; }
+      .assignment-actions .confirm { border-color: #0b1f3a; background: #0b1f3a; color: #fff; }
+      .assignment-notice { margin: 0; color: #28714d; font-size: 13px; }
       .footer-note { margin: 16px 0 0; color: #61778d; font-size: 11px; }
       .coverage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
       .coverage-card { min-height: 74px; padding: 12px 14px; border: 1px solid #d5e0e9; border-radius: 7px; background: #fff; }
@@ -102,7 +130,7 @@
       button.coverage-card { width: 100%; text-align: left; font: inherit; cursor: pointer; }
       button.coverage-card:hover { box-shadow: 0 2px 7px #0b1f3a18; }
       @media (max-width: 900px) { .app { grid-template-columns: 68px minmax(0, 1fr); } aside { padding: 12px 7px; } .logo-link { width: 44px; height: 40px; margin: 4px 5px 20px; }.logo { width: 44px; object-fit: cover; object-position: left; } .nav a { font-size: 0; padding: 11px 6px; text-align: center; }.nav a::first-letter { font-size: 15px; } main { padding: 20px 16px 32px; } .stats { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 10px; } .coverage { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-      @media (max-width: 620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.topline, .section-head { align-items: flex-start; flex-direction: column; }.return-button { min-height: 34px; } .legend { flex-wrap: wrap; }.table { min-width: 680px; }.chapter { overflow-x: auto; } .stats { grid-template-columns: 1fr 1fr; }.stat { gap: 7px; padding: 8px; } }
+      @media (max-width: 620px) { header {gap:8px;padding:0 10px;}.course-select {width:auto;flex:1;font-size:12px;padding:0 8px;}.notifications {right:8px;width:min(310px,calc(100vw - 84px));}.topline, .section-head { align-items: flex-start; flex-direction: column; }.return-button { min-height: 34px; } .legend { flex-wrap: wrap; }.table { min-width: 680px; }.chapter { overflow-x: auto; } .stats { grid-template-columns: 1fr 1fr; }.stat { gap: 7px; padding: 8px; } .review-item {grid-template-columns:minmax(0,1fr) auto;gap:8px;}.review-item .pill {grid-column:1;justify-self:start;}.review-action-button,.review-action {grid-column:2;grid-row:1 / span 2;}.assignment-modal {padding:18px;gap:12px;}.assignment-fields {grid-template-columns:1fr;}.assignment-field.full {grid-column:auto;}.assignment-tabs {overflow-x:auto;} }
     </style>
   </head>
   <body>
@@ -137,6 +165,7 @@
               <div class="coverage-card"><strong>139 · 80%</strong><span>Match automatically. Existing due dates and points carry over.</span></div>
               <button class="coverage-card rework" type="button" id="show-review" aria-label="Show the 35 activities that need updates"><strong>35 · 20%</strong><span>Activities need review or updates.</span></button>
             </div>
+            <p class="migration-disclaimer" role="note">Matched activities may contain updated content. Please review each matched activity. Customizations made to activities in the previous course will not carry over to their matched activities in the updated course.</p>
           </section>
           <section aria-labelledby="changes-title" id="review-folders-section">
             <div class="section-head"><div><h2 id="changes-title">35 activities need review or updates</h2><p>Activities are grouped in the Learning Path folders they belong to. Review each item or mark as reviewed.</p></div></div>
@@ -144,6 +173,29 @@
           </section>
         </main>
       </div>
+    </div>
+    <div class="assignment-overlay" id="missing-settings-modal" hidden>
+      <section class="assignment-modal" role="dialog" aria-modal="true" aria-labelledby="assignment-modal-title">
+        <h2 class="assignment-heading" id="assignment-modal-title">Assign: Quiz: Chapter 02 Linux Installation and Usage</h2>
+        <button class="assignment-close" id="close-assignment-modal" type="button" aria-label="Close assignment settings">×</button>
+        <div class="assignment-tabs" role="tablist" aria-label="Assignment setup">
+          <button type="button" role="tab" aria-selected="true" data-settings-tab="details"><span class="assignment-tab-icon" aria-hidden="true">▤</span>Assignment Details</button>
+          <button type="button" role="tab" aria-selected="false" data-settings-tab="settings"><span class="assignment-tab-icon" aria-hidden="true">⚙</span>Settings</button>
+          <button type="button" role="tab" aria-selected="false" data-settings-tab="accommodations"><span class="assignment-tab-icon" aria-hidden="true">♙</span>Student Accommodation</button>
+        </div>
+        <form id="missing-settings-form">
+          <div class="assignment-fields" data-tab-panel="details">
+            <label class="assignment-field full">Title *<input type="text" value="Quiz: Chapter 02 Linux Installation and Usage" readonly /></label>
+            <label class="assignment-field full">Description<textarea placeholder="Add an activity description"></textarea></label>
+            <label class="assignment-field">Date Due *<input id="missing-due-date" name="dueDate" type="date" required /></label>
+            <label class="assignment-field">Total Points Possible *<input id="missing-points" name="points" type="number" min="1" step="1" placeholder="Enter points" required /></label>
+          </div>
+          <div class="assignment-fields" data-tab-panel="settings" hidden></div>
+          <div class="assignment-fields" data-tab-panel="accommodations" hidden></div>
+          <div class="assignment-actions"><button type="button" id="cancel-assignment-modal">Cancel</button><button class="confirm" type="submit">Confirm</button></div>
+          <p class="assignment-notice" id="assignment-notice" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </div>
     <script>
       const resetParams = new URLSearchParams(location.search);
@@ -221,6 +273,62 @@
       });
       grouped.delete(folderNames["Level Up · XK0-006 Certification Exam"]);
       const folders = document.getElementById("review-folders");
+      const missingSettingsName = "Quiz: Chapter 02 Linux Installation and Usage";
+      const savedSettingsKey = "l2m-missing-settings-chapter02-quiz";
+      const assignmentModal = document.getElementById("missing-settings-modal");
+      const assignmentForm = document.getElementById("missing-settings-form");
+      const assignmentDueDate = document.getElementById("missing-due-date");
+      const assignmentPoints = document.getElementById("missing-points");
+      const assignmentNotice = document.getElementById("assignment-notice");
+      let assignmentTrigger = null;
+      let inMemorySettings = null;
+      const readSavedSettings = () => {
+        try { return JSON.parse(localStorage.getItem(savedSettingsKey) || "null") || inMemorySettings; } catch { return inMemorySettings; }
+      };
+      const closeAssignmentModal = () => {
+        assignmentModal.hidden = true;
+        document.body.style.overflow = "";
+        assignmentTrigger?.focus();
+      };
+      const openAssignmentModal = (trigger) => {
+        assignmentTrigger = trigger;
+        const saved = readSavedSettings();
+        assignmentDueDate.value = saved?.dueDate || "";
+        assignmentPoints.value = saved?.points || "";
+        assignmentNotice.textContent = "";
+        assignmentModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        assignmentDueDate.focus();
+      };
+      document.getElementById("close-assignment-modal").addEventListener("click", closeAssignmentModal);
+      document.getElementById("cancel-assignment-modal").addEventListener("click", closeAssignmentModal);
+      assignmentModal.addEventListener("click", (event) => { if (event.target === assignmentModal) closeAssignmentModal(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !assignmentModal.hidden) closeAssignmentModal(); });
+      document.querySelectorAll("[data-settings-tab]").forEach((tab) => tab.addEventListener("click", () => {
+        document.querySelectorAll("[data-settings-tab]").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+        document.querySelectorAll("[data-tab-panel]").forEach((panel) => { panel.hidden = panel.dataset.tabPanel !== tab.dataset.settingsTab; });
+      }));
+      assignmentForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!assignmentDueDate.value || !assignmentPoints.value) {
+          document.querySelector('[data-settings-tab="details"]').click();
+          assignmentForm.reportValidity();
+          return;
+        }
+        if (!assignmentForm.reportValidity()) return;
+        const saved = { dueDate: assignmentDueDate.value, points: assignmentPoints.value };
+        inMemorySettings = saved;
+        try { localStorage.setItem(savedSettingsKey, JSON.stringify(saved)); } catch { /* Keep this session usable when file storage is unavailable. */ }
+        const dueLabel = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${saved.dueDate}T00:00:00Z`));
+        const row = folders.querySelector('[data-missing-settings="true"]');
+        row?.querySelector(".missing-settings-note")?.replaceChildren(document.createTextNode(`Due date ${dueLabel} · ${saved.points} points set for the updated course.`));
+        const status = row?.querySelector(".settings-status");
+        if (status) { status.classList.remove("review"); status.classList.add("new"); status.textContent = "Settings added"; }
+        const trigger = row?.querySelector(".review-action-button");
+        if (trigger) trigger.textContent = "Edit due date & points";
+        assignmentNotice.textContent = "Due date and points saved for this activity.";
+        window.setTimeout(closeAssignmentModal, 500);
+      });
       grouped.forEach((items, folderName) => {
         const folder = document.createElement("details");
         folder.className = "review-folder";
@@ -235,11 +343,21 @@
           const alternatives = items.filter((item) => item.name !== name).map((item) => item.name);
           reviewUrl.searchParams.set("suggestions", JSON.stringify(alternatives));
           const type = name.startsWith("Chapter ") && name.includes("Level Up") ? "Level Up activity" : name.split(":", 1)[0];
+          if (name === missingSettingsName) {
+            const saved = readSavedSettings();
+            const note = saved ? `Due date ${new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${saved.dueDate}T00:00:00Z`))} · ${saved.points} points set for the updated course.` : "Due date and points were not carried over from the previous course. Add them before completing this update.";
+            const statusLabel = saved ? "Settings added" : "Settings not carried over";
+            return `<div class="review-item review-item--missing-settings" data-missing-settings="true"><div><span class="review-item-name">${name}</span><span class="review-item-type">${type} · ${section}</span><span class="missing-settings-note">${note}</span></div><span class="pill ${saved ? "new" : "review"} settings-status">${statusLabel}</span><button class="review-action-button" type="button">${saved ? "Edit due date & points" : "Set due date & points"}</button></div>`;
+          }
+          if (name === "Quiz: Chapter 03 Exploring Linux Filesystems") {
+            return `<div class="review-item"><div><span class="review-item-name">${name}</span><span class="review-item-type">${type} · ${section}</span></div><span class="pill custom-activity">Custom activity</span><a class="review-action" href="${reviewUrl.href}">Review activity</a></div>`;
+          }
           return `<div class="review-item"><div><span class="review-item-name">${name}</span><span class="review-item-type">${type} · ${section}</span></div><span class="pill review">Needs update</span><a class="review-action" href="${reviewUrl.href}">Review activity</a></div>`;
         }).join("");
         folder.innerHTML = `<summary><span>${folderName}</span><small>${items.length} activities need review or updates</small></summary>${rows}`;
         folders.append(folder);
       });
+      folders.querySelectorAll("[data-missing-settings='true'] .review-action-button").forEach((button) => button.addEventListener("click", () => openAssignmentModal(button)));
       document.getElementById("show-review").addEventListener("click", () => {
         document.getElementById("review-folders-section").scrollIntoView({behavior: "smooth", block: "start"});
         history.replaceState(null, "", `${location.pathname}${location.search}#review-folders`);

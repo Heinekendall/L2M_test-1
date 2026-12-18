@@ -96,9 +96,9 @@
         params.set("startDate", form.get("startDate"));
         params.set("endDate", form.get("endDate"));
         params.set("titleStepComplete", "true");
-        const learningPathUrl = new URL("migration-learning-path.html", document.baseURI);
-        learningPathUrl.search = params.toString();
-        location.href = learningPathUrl.href;
+        const migrationOverviewUrl = new URL("migration-overview.html", document.baseURI);
+        migrationOverviewUrl.search = params.toString();
+        location.href = migrationOverviewUrl.href;
       });
     </script>
   </body>
